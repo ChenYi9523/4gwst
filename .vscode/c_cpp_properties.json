@@ -1,0 +1,21 @@
+{
+    "configurations": [
+        {
+            "name": "Win32",
+            "includePath": [
+                "D:/Keil_v5/ARM/ARMCC/include",
+                "D:/Keil_v5/ARM/ARMCLANG/include",
+                "D:/Keil_v5/ARM/CMSIS/Include",
+                "D:/Users/cpdyj/AppData/Local/Arm/Packs/FMSH/FM33LG0XX_DFP/3.0.1/Device",
+                "${workspaceFolder}/**"
+            ],
+            "defines": [
+                "_DEBUG",
+                "UNICODE",
+                "_UNICODE"
+            ],
+            "cStandard": "c11"
+        }
+    ],
+    "version": 4
+}
