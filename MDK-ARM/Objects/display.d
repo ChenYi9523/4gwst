@@ -73,4 +73,5 @@
 .\objects\display.o: ..\Middleware\linked_list.h
 .\objects\display.o: ..\Middleware\display.h
 .\objects\display.o: ..\Middleware\mqtt.h
+.\objects\display.o: ..\Middleware\sleep.h
 .\objects\display.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\math.h

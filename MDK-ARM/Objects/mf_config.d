@@ -72,3 +72,4 @@
 .\objects\mf_config.o: ..\Middleware\linked_list.h
 .\objects\mf_config.o: ..\Middleware\display.h
 .\objects\mf_config.o: ..\Middleware\mqtt.h
+.\objects\mf_config.o: ..\Middleware\sleep.h

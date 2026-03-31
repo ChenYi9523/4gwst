@@ -9,8 +9,7 @@
 
 void RefrashDisplay(void);
 void LcdShowPressureMPaWithSign(float kpa_value);
-
-
+void LcdShowShutdown(void);
 
 
 

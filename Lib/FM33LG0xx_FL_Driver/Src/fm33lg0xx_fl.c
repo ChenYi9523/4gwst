@@ -125,12 +125,30 @@ void FL_Init(void)
 {
     /*  Init delay support function */
     FL_DelayInit();
-		
+
 }
 
 /**
-  *@}
-  */
+ * @brief GPIO 外部中断处理函数
+ * @note  FM33LG0xx 中所有 GPIO EXTI 共享这个中断（GPIO_IRQn）
+ *        使用 GPIO_COMMON 寄存器组来访问 EXTI 状态
+ */
+/**
+ * @brief GPIO 中断服务函数（PA10 唤醒专用）
+ */
+void GPIO_IRQHandler(void)
+{
+    /* 处理 PA10 (Line 10) 的中断 */
+    if (FL_GPIO_IsActiveFlag_EXTI(GPIO, FL_GPIO_EXTI_LINE_10))
+    {
+        FL_GPIO_ClearFlag_EXTI(GPIO, FL_GPIO_EXTI_LINE_10);
+        
+  //      my_printf("[BTN] PA10 wakeup interrupt triggered!\r\n");
+        
+        /* 可在这里添加唤醒后的自定义处理（如设置标志位） */
+        // wakeUpFlag = 1;
+    }
+}
 
 
 /**

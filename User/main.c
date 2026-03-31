@@ -67,8 +67,7 @@ int main(void)
     SENSOR_PWR_ON();
 		sys.flag.init_comple = 1; // 初始化完成
     W25Qxx_PrintChipInfo();
-
-    // 不要在这里阻塞联网
+    //网络连接状态
     net4g_state = NET4G_STATE_POWER_OFF;
 
     while(1)

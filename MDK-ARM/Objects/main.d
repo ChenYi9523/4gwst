@@ -74,3 +74,4 @@
 .\objects\main.o: ..\Middleware\linked_list.h
 .\objects\main.o: ..\Middleware\display.h
 .\objects\main.o: ..\Middleware\mqtt.h
+.\objects\main.o: ..\Middleware\sleep.h

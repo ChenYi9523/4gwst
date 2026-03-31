@@ -227,7 +227,9 @@ void SystemCoreClockUpdate(void)
  */
 void SystemInit(void)
 {
-    
+		//设置中断向量偏移APP程序运行起始地址	
+//		SCB->VTOR = 0x0000A000;
+	
     #if defined(USE_IWDT_ON_STARTUP)
     CMU->PCLKCR1 |= 0x20U;              /* Enable IWDT Operation Clock */
     IWDT->CR = IWDT_OVERFLOW_PERIOD;    /* Configure IWDT overflow period */

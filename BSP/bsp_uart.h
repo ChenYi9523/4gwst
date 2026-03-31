@@ -23,7 +23,7 @@ void Debug_UART_WriteMultipleTXBuff(uint8_t *data,uint16_t len);
 /**
   * @brief  DMA_Channel3 Buffer Object Array and struct
   */
-#define DMA_Rx_BUFFER_SIZE 256    // 定义dma缓存大小
+#define DMA_Rx_BUFFER_SIZE 512    // 定义dma缓存大小
 typedef enum
 {
   RX_DONE = 0,    // 接收完成

@@ -98,3 +98,52 @@ void LcdShowPressureMPaWithSign(float kpa_value)
     LcdDisplayRefresh();
     LcdSetSymbols( SYM_BIT_M | SYM_BIT_Pa);   // MPa 符号
 }
+
+
+
+/**
+ * @brief 显示关机字样 "shut"
+ * @note  直接使用 LcdDisplayDigit 显示：S=5, H=8, U=5, T=0 的近似
+ *        但这里用 7 段码直接控制显示，效果更好
+ */
+void LcdShowShutdown(void)
+{
+    /* 清屏 */
+    LcdClear();
+
+    /* 清掉所有小数点 */
+    for (uint8_t j = 0; j < 5; j++) {
+        FL_LCD_4COMDisplay(lcd_disp_buf, lcd_digits[j].dp.com, lcd_digits[j].dp.seg, 0);
+    }
+
+    /* Digit1: S (a f g c d) */
+    FL_LCD_4COMDisplay(lcd_disp_buf, lcd_digits[1].a.com, lcd_digits[1].a.seg, 1);
+    FL_LCD_4COMDisplay(lcd_disp_buf, lcd_digits[1].f.com, lcd_digits[1].f.seg, 1);
+    FL_LCD_4COMDisplay(lcd_disp_buf, lcd_digits[1].g.com, lcd_digits[1].g.seg, 1);
+    FL_LCD_4COMDisplay(lcd_disp_buf, lcd_digits[1].c.com, lcd_digits[1].c.seg, 1);
+    FL_LCD_4COMDisplay(lcd_disp_buf, lcd_digits[1].d.com, lcd_digits[1].d.seg, 1);
+
+    /* Digit2: H (b c e f g) */
+    FL_LCD_4COMDisplay(lcd_disp_buf, lcd_digits[2].b.com, lcd_digits[2].b.seg, 1);
+    FL_LCD_4COMDisplay(lcd_disp_buf, lcd_digits[2].c.com, lcd_digits[2].c.seg, 1);
+    FL_LCD_4COMDisplay(lcd_disp_buf, lcd_digits[2].e.com, lcd_digits[2].e.seg, 1);
+    FL_LCD_4COMDisplay(lcd_disp_buf, lcd_digits[2].f.com, lcd_digits[2].f.seg, 1);
+    FL_LCD_4COMDisplay(lcd_disp_buf, lcd_digits[2].g.com, lcd_digits[2].g.seg, 1);
+
+    /* Digit3: U (b c d e f) */
+    FL_LCD_4COMDisplay(lcd_disp_buf, lcd_digits[3].b.com, lcd_digits[3].b.seg, 1);
+    FL_LCD_4COMDisplay(lcd_disp_buf, lcd_digits[3].c.com, lcd_digits[3].c.seg, 1);
+    FL_LCD_4COMDisplay(lcd_disp_buf, lcd_digits[3].d.com, lcd_digits[3].d.seg, 1);
+    FL_LCD_4COMDisplay(lcd_disp_buf, lcd_digits[3].e.com, lcd_digits[3].e.seg, 1);
+    FL_LCD_4COMDisplay(lcd_disp_buf, lcd_digits[3].f.com, lcd_digits[3].f.seg, 1);
+
+    /* Digit4: T (f g e d) */
+    FL_LCD_4COMDisplay(lcd_disp_buf, lcd_digits[4].f.com, lcd_digits[4].f.seg, 1);
+    FL_LCD_4COMDisplay(lcd_disp_buf, lcd_digits[4].g.com, lcd_digits[4].g.seg, 1);
+    FL_LCD_4COMDisplay(lcd_disp_buf, lcd_digits[4].e.com, lcd_digits[4].e.seg, 1);
+    FL_LCD_4COMDisplay(lcd_disp_buf, lcd_digits[4].d.com, lcd_digits[4].d.seg, 1);
+
+    /* 刷新显示 */
+    LcdDisplayRefresh();
+}
+

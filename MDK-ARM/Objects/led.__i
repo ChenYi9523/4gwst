@@ -1,5 +1,0 @@
--c --cpu Cortex-M0 -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include
--ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include
--ID:\Keil_v5\ARM\CMSIS\Include
--D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT
--o .\objects\led.o --omf_browse .\objects\led.crf --depend .\objects\led.d "..\User\led.c"

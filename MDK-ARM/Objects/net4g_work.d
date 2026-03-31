@@ -74,4 +74,5 @@
 .\objects\net4g_work.o: ..\Middleware\linked_list.h
 .\objects\net4g_work.o: ..\Middleware\display.h
 .\objects\net4g_work.o: ..\Middleware\mqtt.h
+.\objects\net4g_work.o: ..\Middleware\sleep.h
 .\objects\net4g_work.o: ..\User\pressure_sensor.h

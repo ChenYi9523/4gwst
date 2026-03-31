@@ -7,6 +7,7 @@
 #include "linked_list.h"
 #include "display.h"
 #include "mqtt.h"
+#include "sleep.h"          // 新增
 // #include "cJSON.h"
 // #include "dev_token.h"
 // #include "dev_cardmgr.h"
@@ -167,32 +168,37 @@ typedef enum {
 } AlarmSwitch;
 
 typedef enum {
-    OFF = 0,
-    ON
-}PWR_STATE;
+		OFF = 0 ,
+    NOT_OFF
+}ONOFF_STATE;
 
 typedef enum {
-    NOT_CONNECT = 0,
-    CONNECTED
+    MQTT_DISCONNECT = 1<<0,     // MQTT断开连接
+    MQTT_CONNECT = 1<<1,         // MQTT连接
+    OTA_UPGRADEING = 1<<2,      // OTA升级中
+    OTA_UPGRADE = 1<<3          // OTA升级完成
+
+
 }Connect_STATE;
 
 
 typedef struct {
     //接入状态
-    Connect_STATE internal_bat;      // 电池接入：1-接入，0-未接入
-    Connect_STATE external_pwr;      // 外部供电接入：1-接入，0-未接入
-    Connect_STATE pressure_sensor;   // 压力传感器接入：1-接入，0-未接入
-    Connect_STATE level_sensor;      // 液位传感器接入：1-接入，0-未接入
+    ONOFF_STATE internal_bat;      // 电池接入：1-接入，0-未接入
+    ONOFF_STATE external_pwr;      // 外部供电接入：1-接入，0-未接入
+    ONOFF_STATE pressure_sensor;   // 压力传感器接入：1-接入，0-未接入
+    ONOFF_STATE level_sensor;      // 液位传感器接入：1-接入，0-未接入
     // 可以扩展其他传感器的接入状态
-    Connect_STATE temperature_sensor; // 温度传感器接入：1-接入，0-未接入
+    ONOFF_STATE temperature_sensor; // 温度传感器接入：1-接入，0-未接入
 
     //供电状态
-    PWR_STATE bt_pwr;               // 蓝牙供电状态：1-供电，0-未供电
-    PWR_STATE net4G_pwr;               // 4G网络供电状态：1-供电，0-未供电
-    PWR_STATE sensor_pwr;           // 传感器供电状态：1-供电，0-未供电
-    PWR_STATE lcd_bl_pwr;               // LCD背光供电状态：1-供电，0-未供电
+    ONOFF_STATE bt_pwr;               // 蓝牙供电状态：1-供电，0-未供电
+    ONOFF_STATE net4G_pwr;               // 4G网络供电状态：1-供电，0-未供电
+    ONOFF_STATE sensor_pwr;           // 传感器供电状态：1-供电，0-未供电
+    ONOFF_STATE lcd_bl_pwr;               // LCD背光供电状态：1-供电，0-未供电
 
-
+    //设备通信状态
+    uint8_t comm_status;            //Connect_STATE
 
 
 } StatusStruct;  // STA: 状态
@@ -245,6 +251,15 @@ typedef struct {
 } SimulationStruct;
 
 typedef struct {
+    int streamId;               // 流ID
+    char NewVer[32];            // 新版本号
+    int streamSize;             // 固件总大小
+    uint16_t streamCounter;     //需要下载的总次数
+	uint16_t  cur_downlen;		//OTA升级时，每次下载的大小
+	uint16_t  down_num;         //OTA升级时，保存当前下载到第几次数据了
+} OTAUpgradeStruct;
+
+typedef struct {
     //设备三元信息
     char product_key[32];       // 产品ID
     char device_name[32];       // 设备名称
@@ -273,8 +288,8 @@ typedef struct {
 } BasicConfigStruct;
 
 typedef struct {
-    char software_version[20];      // 软件版本号
-    char hardware_version[20];      // 硬件版本号
+    char software_version[32];      // 软件版本号
+    char hardware_version[32];      // 硬件版本号
     char comm_method[20];           // 通讯方式，如 "4G"
     uint32_t update_time;           // 更新时间（Unix timestamp）
 } ReadOnlyAttributesStruct;
@@ -287,6 +302,7 @@ typedef struct {
     RealTimeDataStruct realtime_data; // 实时数据
     SimulationStruct simulation;    // 仿真相关
     CommConfigStruct comm_config;   // 通讯配置
+    OTAUpgradeStruct ota;           // OTA升级相关
     BasicConfigStruct basic_config; // 基本配置
     ReadOnlyAttributesStruct attributes; // 只读属性
 
@@ -362,7 +378,7 @@ extern SystemStruct sys;
 /* 4G Net Variable definition **************************************************/
 #define NET4G_UART_TX_BUFF_SIZE 1024*2
 #define NET4G_UART_RX_BUFF_SIZE 1024*2
-#define NET4G_UART_RXMAXSIZE    256
+#define NET4G_UART_RXMAXSIZE    512
 
 
 extern uint8_t net4g_tx_buff[NET4G_UART_TX_BUFF_SIZE];
@@ -384,10 +400,16 @@ extern pSE_Linked_Struct bt_rx;
 extern pSE_Linked_Struct bt_tx;
 
 
+/**
+ * @brief 系统进入深度睡眠模式
+ * @note 配置 PMU 进入深度睡眠，btn_up EXTI 唤醒
+ */
+void System_Sleep(void);
 
-
-
-
+/**
+ * @brief 系统从睡眠唤醒后的初始化（可选，根据需要调用）
+ */
+void System_Wakeup_Init(void);
 
 
 

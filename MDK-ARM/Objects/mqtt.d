@@ -72,5 +72,6 @@
 .\objects\mqtt.o: ..\Middleware\linked_list.h
 .\objects\mqtt.o: ..\Middleware\display.h
 .\objects\mqtt.o: ..\Middleware\mqtt.h
+.\objects\mqtt.o: ..\Middleware\sleep.h
 .\objects\mqtt.o: ..\HMAC\inc\utils_hmac.h
 .\objects\mqtt.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h

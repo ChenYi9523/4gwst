@@ -60,6 +60,7 @@
 .\objects\bsp_bluetooth.o: ..\Middleware\linked_list.h
 .\objects\bsp_bluetooth.o: ..\Middleware\display.h
 .\objects\bsp_bluetooth.o: ..\Middleware\mqtt.h
+.\objects\bsp_bluetooth.o: ..\Middleware\sleep.h
 .\objects\bsp_bluetooth.o: ..\BSP\bsp_fm33_flash.h
 .\objects\bsp_bluetooth.o: ..\BSP\bsp_i2c.h
 .\objects\bsp_bluetooth.o: ..\BSP\bsp_uart.h

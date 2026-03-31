@@ -71,5 +71,6 @@
 .\objects\bsp_uart.o: ..\Middleware\linked_list.h
 .\objects\bsp_uart.o: ..\Middleware\display.h
 .\objects\bsp_uart.o: ..\Middleware\mqtt.h
+.\objects\bsp_uart.o: ..\Middleware\sleep.h
 .\objects\bsp_uart.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
 .\objects\bsp_uart.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\stdarg.h

@@ -59,6 +59,7 @@
 .\objects\bsp.o: ..\Middleware\linked_list.h
 .\objects\bsp.o: ..\Middleware\display.h
 .\objects\bsp.o: ..\Middleware\mqtt.h
+.\objects\bsp.o: ..\Middleware\sleep.h
 .\objects\bsp.o: ..\BSP\bsp_fm33_flash.h
 .\objects\bsp.o: ..\BSP\bsp_i2c.h
 .\objects\bsp.o: ..\BSP\bsp_uart.h

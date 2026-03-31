@@ -72,4 +72,5 @@
 .\objects\glb.o: ..\Middleware\linked_list.h
 .\objects\glb.o: ..\Middleware\display.h
 .\objects\glb.o: ..\Middleware\mqtt.h
+.\objects\glb.o: ..\Middleware\sleep.h
 .\objects\glb.o: ..\User\pressure_sensor.h

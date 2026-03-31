@@ -60,6 +60,7 @@
 .\objects\pressure_sensor.o: ..\Middleware\linked_list.h
 .\objects\pressure_sensor.o: ..\Middleware\display.h
 .\objects\pressure_sensor.o: ..\Middleware\mqtt.h
+.\objects\pressure_sensor.o: ..\Middleware\sleep.h
 .\objects\pressure_sensor.o: ..\BSP\bsp_fm33_flash.h
 .\objects\pressure_sensor.o: ..\BSP\bsp_i2c.h
 .\objects\pressure_sensor.o: ..\BSP\bsp_uart.h

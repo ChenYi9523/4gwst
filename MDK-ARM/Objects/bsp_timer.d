@@ -73,3 +73,4 @@
 .\objects\bsp_timer.o: ..\Middleware\linked_list.h
 .\objects\bsp_timer.o: ..\Middleware\display.h
 .\objects\bsp_timer.o: ..\Middleware\mqtt.h
+.\objects\bsp_timer.o: ..\Middleware\sleep.h

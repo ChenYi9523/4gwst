@@ -144,6 +144,7 @@ void LcdShowNumber(uint32_t value, int8_t dp_position);
 void LcdShowBatterySimple(uint8_t percent);
 void LcdSetSymbols(uint16_t symbols_mask);
 void LcdShowSucc(void);
+void LcdClear(void);
 
 
 void Test_Show_0_009(void);

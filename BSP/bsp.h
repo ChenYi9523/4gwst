@@ -229,6 +229,11 @@
 // Function definition
 void Sys_LedInit(void);
 
+/* Sleep 相关函数声明 */
+void DeepSleep(void);                    // 新增
+void System_Sleep(void);                 // 新增（推荐）
+void System_Wakeup_Init(void);           // 新增（推荐）
+
 
 #endif
 

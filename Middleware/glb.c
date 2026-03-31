@@ -191,6 +191,8 @@ void bsp_init(void)
     debug_uart_init();
     W25Qxx_Init();
 
+	BTN_UP_EXTI_Init_ForWakeup();
+
     FL_DMA_Enable(DMA);//DMA全局使能
 }
 
@@ -224,18 +226,35 @@ void variable_init(void)
     bt_txrx_queue_init();
 }
 
-
 /**
  * @brief  任务轮询函数
 */
 void TaskRoll(void)
 {
-    static uint32_t succ_show_tick = 0;
+static uint32_t succ_show_tick = 0;
     static uint8_t  succ_showing = 0;
+    static uint8_t  shutdown_in_progress = 0;
 
     btn_get_scan();
 
-    /* 短按下键一次 -> 发送网络测试报文 */
+    if (BTN_IsHolding(&btn_up, 300))   // 长按 3 秒
+    {
+        if (shutdown_in_progress == 0)
+        {
+            shutdown_in_progress = 1;
+            my_printf("[KEY] PA10 long press 3s -> SHUTDOWN\r\n");
+
+            LcdShowShutdown();      // 显示 shut
+            FL_DelayMs(1500);       // 让用户看到 shut 界面
+
+            System_Sleep();         // ← 调用我们封装的函数
+
+            shutdown_in_progress = 0;
+        }
+        return;
+    }
+
+    /* === 短按下键一次 -> 发送网络测试报文 === */
     if (BTN_IsPressed(&btn_down))
     {
         my_printf("[KEY] DOWN pressed -> net test\r\n");
@@ -249,14 +268,12 @@ void TaskRoll(void)
     event_bt_uart5_txdata_handle();
     event_bt_uart5_rxdata_handle();
 
- //   DetectionDataUpload();
-
     /* 收到网络测试成功回复 -> 触发成功显示 */
     if (Net4G_IsNetTestSucc())
     {
         Net4G_ClearNetTestSucc();
         succ_showing = 1;
-        succ_show_tick = sys.time.run_timer;   // 10ms tick
+        succ_show_tick = sys.time.run_timer;
         my_printf("[LCD] show SUCC(placeholder)\r\n");
     }
 
@@ -265,10 +282,6 @@ void TaskRoll(void)
     {
         if ((sys.time.run_timer - succ_show_tick) < 200)
         {
-            /*
-             * 这里先用“8888”作为 SUCC 的占位显示，保证可编译可运行。
-             * 如果你后面要真正的 SUCC 字母段码，我下一条给你补 display.c 段码版。
-             */
             LcdShowNumber(8888, -1);
             LcdShowBatterySimple(dev.data.battery_level);
             return;
@@ -279,11 +292,38 @@ void TaskRoll(void)
         }
     }
 
-    /* 正常显示 */
+    /* 正常显示压力值和电池电量 */
     LcdShowPressureMPaWithSign(dev.data.pressure);
     LcdShowBatterySimple(dev.data.battery_level);
 }
 
+/**
+ * @brief 系统进入 DeepSleep（长按 PA10 3秒后调用）
+ */
+void System_Sleep(void)
+{
+    my_printf("[SYSTEM] Long press PA10 3s -> entering DeepSleep\r\n");
 
+    LcdShowShutdown();
+    FL_DelayMs(1500);           // 让用户看到 shut
+
+    DeepSleep();                // 调用 sleep.c 中的核心函数
+
+    System_Wakeup_Init();       // 唤醒后恢复
+}
+
+void System_Wakeup_Init(void)
+{
+    my_printf("[SYSTEM] Wakeup from DeepSleep! Restoring...\r\n");
+
+    BSP_LCD_Init();
+    LCD_BL_ON();
+
+    /* 唤醒后必须重新初始化 EXTI */
+    BTN_UP_EXTI_Init_ForWakeup();
+
+    /* 可选恢复其他外设 */
+    // SENSOR_PWR_ON();
+}
 
 

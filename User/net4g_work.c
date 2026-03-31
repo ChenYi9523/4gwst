@@ -256,25 +256,41 @@ void Net4G_Init_MQTT_Config(void)
     strcpy(g_mqtt_cfg.username, (const char *)dev.comm_config.username);
     strcpy(g_mqtt_cfg.password, (const char *)dev.comm_config.password);
 
+    //设备属性 topic
     snprintf(g_mqtt_cfg.topic_prop_set, sizeof(g_mqtt_cfg.topic_prop_set),
              "/sys/%s/%s/thing/service/property/set",
              dev.comm_config.product_key, dev.comm_config.device_name);
 
+    //OTA下载 topic
     snprintf(g_mqtt_cfg.topic_ota_download, sizeof(g_mqtt_cfg.topic_ota_download),
+             "/sys/%s/%s/thing/file/download",
+             dev.comm_config.product_key, dev.comm_config.device_name);
+
+    // OTA 升级文件分片下载的响应 Topic
+    snprintf(g_mqtt_cfg.topic_ota_download_reply, sizeof(g_mqtt_cfg.topic_ota_download_reply),
              "/sys/%s/%s/thing/file/download_reply",
              dev.comm_config.product_key, dev.comm_config.device_name);
 
+    //设备OTA 版本号上报 topic
     snprintf(g_mqtt_cfg.topic_ota_inform, sizeof(g_mqtt_cfg.topic_ota_inform),
              "/ota/device/inform/%s/%s",
              dev.comm_config.product_key, dev.comm_config.device_name);
 
+    //数据上报Topic
     snprintf(g_mqtt_cfg.topic_prop_post, sizeof(g_mqtt_cfg.topic_prop_post),
              "/sys/%s/%s/thing/event/property/post",
              dev.comm_config.product_key, dev.comm_config.device_name);
 
+    //数据上报回复Topic
     snprintf(g_mqtt_cfg.topic_prop_post_reply, sizeof(g_mqtt_cfg.topic_prop_post_reply),
             "/sys/%s/%s/thing/event/property/post_reply",
             dev.comm_config.product_key, dev.comm_config.device_name);
+
+    //设备OTA升级Topic
+    snprintf(g_mqtt_cfg.topic_ota_upgrade, sizeof(g_mqtt_cfg.topic_ota_upgrade),
+             "/ota/device/upgrade/%s/%s",
+             dev.comm_config.product_key, dev.comm_config.device_name);
+
 
 }
 
@@ -299,7 +315,7 @@ static uint8_t Net4G_MQTT_SubscribeAll(void)
 
     FL_DelayMs(300);
 
-    if (!ML307_MQTT_Sub(0, g_mqtt_cfg.topic_ota_download, 1))
+    if (!ML307_MQTT_Sub(0, g_mqtt_cfg.topic_ota_download_reply, 1))
     {
         my_printf("[MQTT] sub ota download_reply fail\r\n");
         return 0;
@@ -404,6 +420,38 @@ uint8_t Net4G_Publish_TestPacket(void)
     my_printf("[NETTEST] publish ok, wait reply...\r\n");
     return 1;
 }
+
+/**
+ * @brief Net4G_OTA_UpgradeFile
+ * @param size 下载文件大小
+ * @param offset 下载文件偏移量
+ * @note 这里走 thing/file/download
+ */
+uint8_t Net4G_OTA_UpgradeFile(int size, int offset)
+{
+    char payload[128];
+
+    if (net4g_state != NET4G_STATE_MQTT_CONNECTED)
+    {
+        my_printf("[NETTEST] MQTT not connected\r\n");
+        return 0;
+    }
+    memset(payload, 0, sizeof(payload));
+    snprintf(payload, sizeof(payload),
+            "{\"id\": \"1\",\"params\": {\"fileInfo\":{\"streamId\":%d,\"fileId\":1},\"fileBlock\":{\"size\":%d,\"offset\":%d}}}",
+            dev.ota.streamId, size, offset);
+    if (!ML307_MQTT_Pub(0, g_mqtt_cfg.topic_ota_download,
+                        (uint8_t *)payload, strlen(payload), 1, 1))
+    {
+        my_printf("[NETTEST] publish fail\r\n");
+        return 0;
+    }
+    my_printf("[NETTEST] publish ok\r\n");
+    return 1;
+
+}
+
+
 
 /**
  * @brief 是否收到网络测试成功回复
@@ -687,17 +735,18 @@ void SwitchSta_Post(char num, char sta)
 void Net4G_MQTT_PublishCallback(uint8_t id, const char *topic,
                                 const uint8_t *payload, uint16_t len)
 {
-    (void)id;
+		(void)id;
 
-    net4g_last_rx_time = sys.time.run_timer;
+		net4g_last_rx_time = sys.time.run_timer;
 
-    my_printf("[MQTT] topic: %s\r\n", topic ? topic : "NULL");
-    my_printf("[MQTT] payload[%d]: %.*s\r\n", len, len, payload ? (const char *)payload : "");
+		if (topic == NULL || payload == NULL || len == 0) {
+			my_printf("[MQTT] callback received empty data\r\n");
+			return;
+		}
 
-    if (topic == NULL || payload == NULL)
-    {
-        return;
-    }
+		my_printf("[MQTT] topic : %s\r\n", topic);
+		my_printf("[MQTT] payload[%d]: %.*s\r\n\r\n", len, len, (const char*)payload);
+
 
     /* 1) 属性上报回复：网络测试成功判定 */
     if (strcmp(topic, g_mqtt_cfg.topic_prop_post_reply) == 0)
@@ -723,9 +772,221 @@ void Net4G_MQTT_PublishCallback(uint8_t id, const char *topic,
     }
 
     /* 3) OTA下载回复 */
-    if (strcmp(topic, g_mqtt_cfg.topic_ota_download) == 0)
+    if(strcmp(topic, g_mqtt_cfg.topic_ota_upgrade) == 0)
     {
-        my_printf("[MQTT] ota download_reply received\r\n");
+        my_printf("[MQTT] ota upgrade received\r\n");
+        if(sscanf((char *)payload ,"{\"code\":\"1000\",\"data\":{\"size\":%d,\"streamId\":%d,\"sign\":\"%*32s\",\"dProtocol\":\"mqtt\",\"version\":\"%9s\",\"signMethod\":\"Md5\",\"streamFileId\":1,\"md5\":\"%*32s\"},\"id\":%*d,\"message\":\"success\"}",
+					&dev.ota.streamSize, &dev.ota.streamId, dev.ota.NewVer ) == 3 )
+        {
+            my_printf("[OTA] OTA firmware size:%d\r\n",dev.ota.streamSize);
+            my_printf("[OTA] OTA firmware ID:%d\r\n",dev.ota.streamId);
+            my_printf("[OTA] OTA firmware ver num:%s\r\n",dev.ota.NewVer);
+            dev.status.comm_status |= OTA_UPGRADEING;   //OTA升级中
+            W25Qxx_BlockErase_Multiple_64K(ADDR_OTA,SIZE_OTA);//擦除OTA区域
+            if( dev.ota.streamSize%256 == 0 )
+            {
+                dev.ota.streamCounter = dev.ota.streamSize/256;
+            }
+            else
+            {
+                dev.ota.streamCounter = (dev.ota.streamSize/256) + 1;
+            }
+            dev.ota.down_num = 1;	// 标记当前下载的是第几次数据了
+            dev.ota.cur_downlen = 256;// 每次下载的字节数
+            Net4G_OTA_UpgradeFile(dev.ota.cur_downlen , (dev.ota.down_num -1)*256 );//要下载的数据和大小
+        }
+        else
+        {
+            my_printf("[OTA] OTA cmd failed\r\n");
+        }
         return;
     }
+    // 4) OTA下载
+    if(strcmp(topic, g_mqtt_cfg.topic_ota_download_reply) == 0)
+    {
+        //将下载的数据写入到外部FLASH
+       // W25Qxx_Write(ADDR_OTA + W25QXX_PAGE_SIZE * (dev.ota.down_num - 1), payload, W25QXX_PAGE_SIZE );
+       // BSP_FM25Q64_FlashWrite((SPI_FLASH_64KB_NUM10 * SPI_FLASH_BLOCKSIZE + SPI_FLASH_PAGESIZE*(AliyunMQTT.OTA_num-1)) , &data[datalen-AliyunMQTT.downlen-2], SPI_FLASH_PAGESIZE );    //保存本次下载的256字节到NORFLASH
+			uint16_t payload_len = len;   // 本次收到的 payload 长度（即当前分片大小）
+
+			my_printf("[OTA Download] payload_len = %d\r\n", payload_len);
+
+			if (payload == NULL || payload_len == 0) {
+					my_printf("[OTA] payload empty!\r\n");
+					return;
+			}
+
+			my_printf("[OTA] Full payload HEX (%d bytes):\r\n", payload_len);
+
+			for (uint16_t i = 0; i < payload_len; i++) 
+			{
+					my_printf("%02X ", payload[i]);
+
+					if ((i + 1) % 16 == 0 || i == payload_len - 1) {   // 最后一行也换行
+							my_printf("\r\n");
+					}
+			}
+    }
 }
+
+//void Net4G_MQTT_PublishCallback(uint8_t id, const char *topic,
+//                                const uint8_t *payload, uint16_t len)
+//{
+//    (void)id;
+
+//    net4g_last_rx_time = sys.time.run_timer;
+
+//    my_printf("[MQTT] topic: %s\r\n", topic ? topic : "NULL");
+//    my_printf("[MQTT] payload[%d]: %.*s\r\n", len, len, payload ? (const char *)payload : "");
+
+//    if (topic == NULL || payload == NULL)
+//    {
+//        return;
+//    }
+
+//    /* 1) 属性上报回复：网络测试成功判定 */
+//    if (strcmp(topic, g_mqtt_cfg.topic_prop_post_reply) == 0)
+//    {
+//        /* 你的串口助手实测回复里包含 "code":200 */
+//        if (strstr((const char *)payload, "\"code\":200") != NULL)
+//        {
+//            if (s_net_test_wait_reply)
+//            {
+//                s_net_test_wait_reply = 0;
+//                s_net_test_succ = 1;
+//                my_printf("[NETTEST] reply success\r\n");
+//            }
+//        }
+//        return;
+//    }
+
+//    /* 2) 属性设置下发 */
+//    if (strcmp(topic, g_mqtt_cfg.topic_prop_set) == 0)
+//    {
+//        my_printf("[MQTT] property/set received\r\n");
+//        return;
+//    }
+
+//    /* 3) OTA下载回复 */
+//    if(strcmp(topic, g_mqtt_cfg.topic_ota_upgrade) == 0)
+//    {
+//        my_printf("[MQTT] ota upgrade received\r\n");
+//        if(sscanf((char *)payload ,"{\"code\":\"1000\",\"data\":{\"size\":%d,\"streamId\":%d,\"sign\":\"%*32s\",\"dProtocol\":\"mqtt\",\"version\":\"%26s\",\"signMethod\":\"Md5\",\"streamFileId\":1,\"md5\":\"%*32s\"},\"id\":%*d,\"message\":\"success\"}",
+//					&dev.ota.streamSize, &dev.ota.streamId, dev.ota.NewVer ) == 3 )
+//        {
+//            my_printf("[OTA] OTA firmware size:%d\r\n",dev.ota.streamSize);
+//            my_printf("[OTA] OTA firmware ID:%d\r\n",dev.ota.streamId);
+//            my_printf("[OTA] OTA firmware ver num:%s\r\n",dev.ota.NewVer);
+//            dev.status.comm_status |= OTA_UPGRADEING;   //OTA升级中
+//            W25Qxx_BlockErase_Multiple_64K(ADDR_OTA,SIZE_OTA);//擦除OTA区域
+//            if( dev.ota.streamSize%256 == 0 )
+//            {
+//                dev.ota.streamCounter = dev.ota.streamSize/256;
+//            }
+//            else
+//            {
+//                dev.ota.streamCounter = (dev.ota.streamSize/256) + 1;
+//            }
+//            dev.ota.down_num = 1;	// 标记当前下载的是第几次数据了
+//            dev.ota.cur_downlen = 256;// 每次下载的字节数
+//            Net4G_OTA_UpgradeFile(dev.ota.cur_downlen , (dev.ota.down_num -1)*256 );//要下载的数据和大小
+//        }
+//        else
+//        {
+//            my_printf("[OTA] OTA cmd failed\r\n");
+//        }
+//        return;
+//    }
+//    // 4) OTA下载
+//    if(strcmp(topic, g_mqtt_cfg.topic_ota_download_reply) == 0)
+//    {
+//        //将下载的数据写入到外部FLASH
+//       // W25Qxx_Write(ADDR_OTA + W25QXX_PAGE_SIZE * (dev.ota.down_num - 1), payload, W25QXX_PAGE_SIZE );
+//       // BSP_FM25Q64_FlashWrite((SPI_FLASH_64KB_NUM10 * SPI_FLASH_BLOCKSIZE + SPI_FLASH_PAGESIZE*(AliyunMQTT.OTA_num-1)) , &data[datalen-AliyunMQTT.downlen-2], SPI_FLASH_PAGESIZE );    //保存本次下载的256字节到NORFLASH
+//    uint16_t payload_len = len;   // 本次收到的 payload 长度（即当前分片大小）
+
+//    my_printf("[OTA Download] payload_len = %d\r\n", payload_len);
+
+//    if (payload == NULL || payload_len == 0) {
+//        my_printf("[OTA] payload empty!\r\n");
+//        return;
+//    }
+
+//    my_printf("[OTA] Full payload HEX (%d bytes):\r\n", payload_len);
+
+//    for (uint16_t i = 0; i < payload_len; i++) 
+//		{
+//        my_printf("%02X ", payload[i]);
+
+//        if ((i + 1) % 16 == 0 || i == payload_len - 1) {   // 最后一行也换行
+//            my_printf("\r\n");
+//        }
+//    }
+//    }
+//}
+
+
+
+
+
+/*
+
+		if(strstr((char *)AliyunMQTT.cmdbuff,SUBTOPIC5))
+		{
+			my_printf(">>>OTA Upgrade!!!\r\n");
+			if(sscanf((char *)AliyunMQTT.cmdbuff,"/ota/device/upgrade/a1iJnTeDRmd/D001{\"code\":\"1000\",\"data\":{\"size\":%d,\"streamId\":%d,\"sign\":\"%*32s\",\"dProtocol\":\"mqtt\",\"version\":\"%26s\",\"signMethod\":\"Md5\",\"streamFileId\":1,\"md5\":\"%*32s\"},\"id\":%*d,\"message\":\"success\"}",
+						&AliyunMQTT.streamSize , &AliyunMQTT.streamId , AliyunMQTT.OTA_NewVer )==3)
+			{
+				my_printf(">>>OTA firmware size:%d\r\n",AliyunMQTT.streamSize);
+				my_printf(">>>OTA firmware ID:%d\r\n",AliyunMQTT.streamId);
+				my_printf(">>>OTA firmware ver num:%s\r\n",AliyunMQTT.OTA_NewVer);
+				FlagSta_MQTT_COMMUNT |= OTA_EVENT_FLAG;	//Mark the current status bit: OTA_EVENT_FLAG
+				BSP_FM25Q64_BlockErase64KB(SPI_FLASH_64KB_NUM10);	//Erase the 10th block; This is APP0
+
+				if(AliyunMQTT.streamSize%256 == 0)
+				{
+					AliyunMQTT.streamCounter = AliyunMQTT.streamSize/256;
+				}
+				else
+				{
+					AliyunMQTT.streamCounter = (AliyunMQTT.streamSize/256) + 1;
+				}
+				AliyunMQTT.OTA_num = 1;	// 标记当前下载的是第几次数据了
+				AliyunMQTT.downlen = 256;// 每次下载的字节数
+				Down_OTA_UpgradeFile(AliyunMQTT.downlen , (AliyunMQTT.OTA_num -1)*256 );
+			}else{
+				my_printf("提取OTA下载命令错误\r\n");
+			}
+		}
+
+		if(strstr((char *)AliyunMQTT.cmdbuff,"/sys/a1iJnTeDRmd/D001/thing/file/download_reply"))
+			{
+				BSP_FM25Q64_FlashWrite((SPI_FLASH_64KB_NUM10 * SPI_FLASH_BLOCKSIZE + SPI_FLASH_PAGESIZE*(AliyunMQTT.OTA_num-1)) , &data[datalen-AliyunMQTT.downlen-2], SPI_FLASH_PAGESIZE );    //保存本次下载的256字节到NORFLASH
+				AliyunMQTT.OTA_num ++;                                                        //当前下载次数+1
+				if(AliyunMQTT.OTA_num < AliyunMQTT.streamCounter){                            //如果小于总下载次数，进入if
+					AliyunMQTT.downlen = 256;                                               //记录本次下载量
+					Down_OTA_UpgradeFile(AliyunMQTT.downlen,(AliyunMQTT.OTA_num - 1)*256);  //发送下载数据
+				}else if(AliyunMQTT.OTA_num == AliyunMQTT.streamCounter)					//如果等于总下载次数，进入if，说明是最后一次下载
+				{
+					if(AliyunMQTT.streamSize%256 == 0){                                     //判断固件大小是否是256的整数倍，是的话进入if
+						AliyunMQTT.downlen = 256;                                           //记录本次下载量
+						Down_OTA_UpgradeFile(AliyunMQTT.downlen,(AliyunMQTT.OTA_num - 1)*256);      //发送下载数据
+					}else{                                                                  //判断固件大小是否是256的整数倍，不是的话进入else
+						AliyunMQTT.downlen = AliyunMQTT.streamSize % 256;                   //记录本次下载量
+						Down_OTA_UpgradeFile(AliyunMQTT.downlen,(AliyunMQTT.OTA_num - 1)*256);          //发送下载数据
+					}
+				}else{                                                                       //如果大于总下载次数，进入else，说明下载完毕
+					my_printf("OTA下载完毕\r\n");                                            //串口发送数据
+					memset(OTA_Info.OTA_Ver,0,32);                                           //清除版本号缓冲区
+					memcpy(OTA_Info.OTA_Ver,AliyunMQTT.OTA_NewVer,26);                     //拷贝版本号数据
+					OTA_Info.file_Size[0] = AliyunMQTT.streamSize;                           //记录固件大小
+					OTA_Info.ota_flag = OTA_SET_FLAG;                                        //设置标志位变量
+					OTA_Write_Info();                                                   	 //保存到NOR FLASH
+					BSP_DelayMs(500);
+					NVIC_SystemReset();                                                      //重启回B区更新
+				}
+		}
+
+
+
+*/

@@ -433,6 +433,11 @@
               <FileType>1</FileType>
               <FilePath>..\Middleware\ml307.c</FilePath>
             </File>
+            <File>
+              <FileName>sleep.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Middleware\sleep.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

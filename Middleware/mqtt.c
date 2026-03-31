@@ -179,12 +179,12 @@ int8_t MQTT_CONNACK(unsigned char *rxdata, unsigned int rxdata_len)
 	return rxdata[3];
 }
 
-void MQTT_DISCONNECT(void)
-{
-	mqtt.buff[0] = 0xE0;
-	mqtt.buff[1] = 0x00;
-	mqtt.lenth = 2;
-}
+//void MQTT_DISCONNECT(void)
+//{
+//	mqtt.buff[0] = 0xE0;
+//	mqtt.buff[1] = 0x00;
+//	mqtt.lenth = 2;
+//}
 
 
 /**

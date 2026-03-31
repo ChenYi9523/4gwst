@@ -50,7 +50,7 @@ void MQTT_Init(void);
 void MQTT_Connect(unsigned int keepalive);
 void MQTT_ConnectWill(unsigned int keepalive, unsigned char willretain, unsigned char willqs, unsigned char clean);
 int8_t MQTT_CONNACK(unsigned char *rxdata, unsigned int rxdata_len);
-void MQTT_DISCONNECT(void);
+//void MQTT_DISCONNECT(void);
 void MQTT_SUBSCRIBE(char *topic, char Qs);
 int8_t MQTT_SUBACK(unsigned char *rxdata, unsigned int rxdata_len);
 void MQTT_UNSUBSCRIBE(char *topic);

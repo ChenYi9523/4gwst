@@ -36,7 +36,9 @@ typedef struct
 
     char topic_prop_set[128];
     char topic_ota_download[128];
+    char topic_ota_download_reply[128];
     char topic_ota_inform[128];
+    char topic_ota_upgrade[128];
     char topic_prop_post[128];
     char topic_prop_post_reply[128];   // 新增：属性上报回复topic
 } ML307_MQTT_Config_t;
@@ -59,6 +61,7 @@ uint8_t EstablishNetConnection(void);
 void Net4G_Task(void);
 
 // 业务发布
+uint8_t Net4G_OTA_UpgradeFile(int size, int offset);
 uint8_t Net4G_Publish_OTA_Version(const char *version);
 uint8_t Net4G_Publish_Property(float pressure, float temperature);
 uint8_t Net4G_Publish_Pressure(float pressure);

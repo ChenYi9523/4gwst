@@ -60,6 +60,7 @@
 .\objects\ml307.o: ..\Middleware\linked_list.h
 .\objects\ml307.o: ..\Middleware\display.h
 .\objects\ml307.o: ..\Middleware\mqtt.h
+.\objects\ml307.o: ..\Middleware\sleep.h
 .\objects\ml307.o: ..\BSP\bsp_fm33_flash.h
 .\objects\ml307.o: ..\BSP\bsp_i2c.h
 .\objects\ml307.o: ..\BSP\bsp_uart.h

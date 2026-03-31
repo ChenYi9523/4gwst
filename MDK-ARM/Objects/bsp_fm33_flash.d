@@ -72,3 +72,4 @@
 .\objects\bsp_fm33_flash.o: ..\Middleware\linked_list.h
 .\objects\bsp_fm33_flash.o: ..\Middleware\display.h
 .\objects\bsp_fm33_flash.o: ..\Middleware\mqtt.h
+.\objects\bsp_fm33_flash.o: ..\Middleware\sleep.h

@@ -60,6 +60,7 @@
 .\objects\bsp_i2c.o: ..\Middleware\linked_list.h
 .\objects\bsp_i2c.o: ..\Middleware\display.h
 .\objects\bsp_i2c.o: ..\Middleware\mqtt.h
+.\objects\bsp_i2c.o: ..\Middleware\sleep.h
 .\objects\bsp_i2c.o: ..\BSP\bsp_fm33_flash.h
 .\objects\bsp_i2c.o: ..\BSP\bsp_i2c.h
 .\objects\bsp_i2c.o: ..\BSP\bsp_uart.h

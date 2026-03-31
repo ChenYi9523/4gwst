@@ -1,6 +1,6 @@
 Dependencies for Project 'FM33LG0XX_Tester', Target 'WST_4G_APP': (DO NOT MODIFY !)
 CompilerVersion: 5060960::V5.06 update 7 (build 960)::.\ARMCC
-F (..\User\main.c)(0x69C76AD4)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\main.o --omf_browse .\objects\main.crf --depend .\objects\main.d)
+F (..\User\main.c)(0x69CA709F)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\main.o --omf_browse .\objects\main.crf --depend .\objects\main.d)
 I (..\User\main.h)(0x69BAB7FF)
 I (D:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x5E8E3CC2)
@@ -56,26 +56,27 @@ I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vao.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vref.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vrefp.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_wwdt.h)(0x6895664C)
-I (..\Middleware\glb.h)(0x69C3DDA7)
-I (..\BSP\bsp.h)(0x69AFEB55)
+I (..\Middleware\glb.h)(0x69CB89B8)
+I (..\BSP\bsp.h)(0x69C9E2F2)
 I (..\BSP\bsp_fm33_flash.h)(0x69AFE5BC)
 I (..\BSP\bsp_i2c.h)(0x69C3CD14)
-I (..\BSP\bsp_uart.h)(0x69A7DF76)
+I (..\BSP\bsp_uart.h)(0x69CB89B8)
 I (D:\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x5E8E3CC2)
-I (..\BSP\bsp_lcd.h)(0x69C513E3)
+I (..\BSP\bsp_lcd.h)(0x69C7AD47)
 I (..\BSP\bsp_timer.h)(0x6960C32B)
 I (..\BSP\bsp_net4g.h)(0x69BB956E)
-I (..\BSP\bsp_btn.h)(0x69C3CBB0)
+I (..\BSP\bsp_btn.h)(0x69C796DD)
 I (..\BSP\bsp_bluetooth.h)(0x69C3C83D)
-I (..\BSP\bsp_w25qxx.h)(0x69B0C2D6)
+I (..\BSP\bsp_w25qxx.h)(0x69CB6ACF)
 I (..\User\bt_work.h)(0x697B7032)
-I (..\User\net4g_work.h)(0x69C5288B)
+I (..\User\net4g_work.h)(0x69CA85D1)
 I (..\Middleware\linked_list.h)(0x69AC32FB)
-I (..\Middleware\display.h)(0x69606813)
-I (..\Middleware\mqtt.h)(0x69B0C27B)
+I (..\Middleware\display.h)(0x69C7ACC5)
+I (..\Middleware\mqtt.h)(0x69CB69F5)
+I (..\Middleware\sleep.h)(0x69C9EA2A)
 F (..\User\pressure_sensor.c)(0x69C76D77)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\pressure_sensor.o --omf_browse .\objects\pressure_sensor.crf --depend .\objects\pressure_sensor.d)
 I (..\User\pressure_sensor.h)(0x69C3CF57)
-I (..\BSP\bsp.h)(0x69AFEB55)
+I (..\BSP\bsp.h)(0x69C9E2F2)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_conf.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_adc.h)(0x69267D77)
@@ -126,32 +127,33 @@ I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vao.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vref.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vrefp.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_wwdt.h)(0x6895664C)
-I (..\Middleware\glb.h)(0x69C3DDA7)
+I (..\Middleware\glb.h)(0x69CB89B8)
 I (..\User\bt_work.h)(0x697B7032)
-I (..\User\net4g_work.h)(0x69C5288B)
+I (..\User\net4g_work.h)(0x69CA85D1)
 I (..\Middleware\linked_list.h)(0x69AC32FB)
-I (..\Middleware\display.h)(0x69606813)
-I (..\Middleware\mqtt.h)(0x69B0C27B)
+I (..\Middleware\display.h)(0x69C7ACC5)
+I (..\Middleware\mqtt.h)(0x69CB69F5)
+I (..\Middleware\sleep.h)(0x69C9EA2A)
 I (..\BSP\bsp_fm33_flash.h)(0x69AFE5BC)
 I (..\BSP\bsp_i2c.h)(0x69C3CD14)
-I (..\BSP\bsp_uart.h)(0x69A7DF76)
+I (..\BSP\bsp_uart.h)(0x69CB89B8)
 I (D:\Keil_v5\ARM\ARMCC\include\string.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x5E8E3CC2)
-I (..\BSP\bsp_lcd.h)(0x69C513E3)
+I (..\BSP\bsp_lcd.h)(0x69C7AD47)
 I (..\BSP\bsp_timer.h)(0x6960C32B)
 I (..\Lib\MF-config\Inc\mf_config.h)(0x6895664C)
 I (..\BSP\bsp_net4g.h)(0x69BB956E)
-I (..\BSP\bsp_btn.h)(0x69C3CBB0)
+I (..\BSP\bsp_btn.h)(0x69C796DD)
 I (..\BSP\bsp_bluetooth.h)(0x69C3C83D)
-I (..\BSP\bsp_w25qxx.h)(0x69B0C2D6)
-F (..\User\net4g_work.c)(0x69C52B84)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\net4g_work.o --omf_browse .\objects\net4g_work.crf --depend .\objects\net4g_work.d)
+I (..\BSP\bsp_w25qxx.h)(0x69CB6ACF)
+F (..\User\net4g_work.c)(0x69CB983F)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\net4g_work.o --omf_browse .\objects\net4g_work.crf --depend .\objects\net4g_work.d)
 I (..\Middleware\ml307.h)(0x69C3E5B5)
 I (D:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x5E8E3CC2)
-I (..\User\net4g_work.h)(0x69C5288B)
-I (..\Middleware\glb.h)(0x69C3DDA7)
-I (..\BSP\bsp.h)(0x69AFEB55)
+I (..\User\net4g_work.h)(0x69CA85D1)
+I (..\Middleware\glb.h)(0x69CB89B8)
+I (..\BSP\bsp.h)(0x69C9E2F2)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_conf.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_adc.h)(0x69267D77)
@@ -202,25 +204,26 @@ I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vrefp.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_wwdt.h)(0x6895664C)
 I (..\BSP\bsp_fm33_flash.h)(0x69AFE5BC)
 I (..\BSP\bsp_i2c.h)(0x69C3CD14)
-I (..\BSP\bsp_uart.h)(0x69A7DF76)
+I (..\BSP\bsp_uart.h)(0x69CB89B8)
 I (D:\Keil_v5\ARM\ARMCC\include\string.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x5E8E3CC2)
-I (..\BSP\bsp_lcd.h)(0x69C513E3)
+I (..\BSP\bsp_lcd.h)(0x69C7AD47)
 I (..\BSP\bsp_timer.h)(0x6960C32B)
 I (..\Lib\MF-config\Inc\mf_config.h)(0x6895664C)
 I (..\BSP\bsp_net4g.h)(0x69BB956E)
-I (..\BSP\bsp_btn.h)(0x69C3CBB0)
+I (..\BSP\bsp_btn.h)(0x69C796DD)
 I (..\BSP\bsp_bluetooth.h)(0x69C3C83D)
-I (..\BSP\bsp_w25qxx.h)(0x69B0C2D6)
+I (..\BSP\bsp_w25qxx.h)(0x69CB6ACF)
 I (..\User\bt_work.h)(0x697B7032)
 I (..\Middleware\linked_list.h)(0x69AC32FB)
-I (..\Middleware\display.h)(0x69606813)
-I (..\Middleware\mqtt.h)(0x69B0C27B)
+I (..\Middleware\display.h)(0x69C7ACC5)
+I (..\Middleware\mqtt.h)(0x69CB69F5)
+I (..\Middleware\sleep.h)(0x69C9EA2A)
 I (..\User\pressure_sensor.h)(0x69C3CF57)
 F (..\User\bt_work.c)(0x69BB737B)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\bt_work.o --omf_browse .\objects\bt_work.crf --depend .\objects\bt_work.d)
 I (..\User\bt_work.h)(0x697B7032)
-I (..\BSP\bsp.h)(0x69AFEB55)
+I (..\BSP\bsp.h)(0x69C9E2F2)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_conf.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_adc.h)(0x69267D77)
@@ -271,27 +274,28 @@ I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vao.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vref.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vrefp.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_wwdt.h)(0x6895664C)
-I (..\Middleware\glb.h)(0x69C3DDA7)
-I (..\User\net4g_work.h)(0x69C5288B)
+I (..\Middleware\glb.h)(0x69CB89B8)
+I (..\User\net4g_work.h)(0x69CA85D1)
 I (..\Middleware\linked_list.h)(0x69AC32FB)
-I (..\Middleware\display.h)(0x69606813)
-I (..\Middleware\mqtt.h)(0x69B0C27B)
+I (..\Middleware\display.h)(0x69C7ACC5)
+I (..\Middleware\mqtt.h)(0x69CB69F5)
+I (..\Middleware\sleep.h)(0x69C9EA2A)
 I (..\BSP\bsp_fm33_flash.h)(0x69AFE5BC)
 I (..\BSP\bsp_i2c.h)(0x69C3CD14)
-I (..\BSP\bsp_uart.h)(0x69A7DF76)
+I (..\BSP\bsp_uart.h)(0x69CB89B8)
 I (D:\Keil_v5\ARM\ARMCC\include\string.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x5E8E3CC2)
-I (..\BSP\bsp_lcd.h)(0x69C513E3)
+I (..\BSP\bsp_lcd.h)(0x69C7AD47)
 I (..\BSP\bsp_timer.h)(0x6960C32B)
 I (..\Lib\MF-config\Inc\mf_config.h)(0x6895664C)
 I (..\BSP\bsp_net4g.h)(0x69BB956E)
-I (..\BSP\bsp_btn.h)(0x69C3CBB0)
+I (..\BSP\bsp_btn.h)(0x69C796DD)
 I (..\BSP\bsp_bluetooth.h)(0x69C3C83D)
-I (..\BSP\bsp_w25qxx.h)(0x69B0C2D6)
-F (..\Middleware\glb.c)(0x69C76995)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\glb.o --omf_browse .\objects\glb.crf --depend .\objects\glb.d)
-I (..\Middleware\glb.h)(0x69C3DDA7)
-I (..\BSP\bsp.h)(0x69AFEB55)
+I (..\BSP\bsp_w25qxx.h)(0x69CB6ACF)
+F (..\Middleware\glb.c)(0x69CA7054)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\glb.o --omf_browse .\objects\glb.crf --depend .\objects\glb.d)
+I (..\Middleware\glb.h)(0x69CB89B8)
+I (..\BSP\bsp.h)(0x69C9E2F2)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_conf.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_adc.h)(0x69267D77)
@@ -344,27 +348,28 @@ I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vrefp.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_wwdt.h)(0x6895664C)
 I (..\BSP\bsp_fm33_flash.h)(0x69AFE5BC)
 I (..\BSP\bsp_i2c.h)(0x69C3CD14)
-I (..\BSP\bsp_uart.h)(0x69A7DF76)
+I (..\BSP\bsp_uart.h)(0x69CB89B8)
 I (D:\Keil_v5\ARM\ARMCC\include\string.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x5E8E3CC2)
-I (..\BSP\bsp_lcd.h)(0x69C513E3)
+I (..\BSP\bsp_lcd.h)(0x69C7AD47)
 I (..\BSP\bsp_timer.h)(0x6960C32B)
 I (..\Lib\MF-config\Inc\mf_config.h)(0x6895664C)
 I (..\BSP\bsp_net4g.h)(0x69BB956E)
-I (..\BSP\bsp_btn.h)(0x69C3CBB0)
+I (..\BSP\bsp_btn.h)(0x69C796DD)
 I (..\BSP\bsp_bluetooth.h)(0x69C3C83D)
-I (..\BSP\bsp_w25qxx.h)(0x69B0C2D6)
+I (..\BSP\bsp_w25qxx.h)(0x69CB6ACF)
 I (..\User\bt_work.h)(0x697B7032)
-I (..\User\net4g_work.h)(0x69C5288B)
+I (..\User\net4g_work.h)(0x69CA85D1)
 I (..\Middleware\linked_list.h)(0x69AC32FB)
-I (..\Middleware\display.h)(0x69606813)
-I (..\Middleware\mqtt.h)(0x69B0C27B)
+I (..\Middleware\display.h)(0x69C7ACC5)
+I (..\Middleware\mqtt.h)(0x69CB69F5)
+I (..\Middleware\sleep.h)(0x69C9EA2A)
 I (..\User\pressure_sensor.h)(0x69C3CF57)
-F (..\Middleware\display.c)(0x6960D84E)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\display.o --omf_browse .\objects\display.crf --depend .\objects\display.d)
-I (..\Middleware\display.h)(0x69606813)
-I (..\Middleware\glb.h)(0x69C3DDA7)
-I (..\BSP\bsp.h)(0x69AFEB55)
+F (..\Middleware\display.c)(0x69C9E1CF)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\display.o --omf_browse .\objects\display.crf --depend .\objects\display.d)
+I (..\Middleware\display.h)(0x69C7ACC5)
+I (..\Middleware\glb.h)(0x69CB89B8)
+I (..\BSP\bsp.h)(0x69C9E2F2)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_conf.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_adc.h)(0x69267D77)
@@ -417,25 +422,26 @@ I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vrefp.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_wwdt.h)(0x6895664C)
 I (..\BSP\bsp_fm33_flash.h)(0x69AFE5BC)
 I (..\BSP\bsp_i2c.h)(0x69C3CD14)
-I (..\BSP\bsp_uart.h)(0x69A7DF76)
+I (..\BSP\bsp_uart.h)(0x69CB89B8)
 I (D:\Keil_v5\ARM\ARMCC\include\string.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x5E8E3CC2)
-I (..\BSP\bsp_lcd.h)(0x69C513E3)
+I (..\BSP\bsp_lcd.h)(0x69C7AD47)
 I (..\BSP\bsp_timer.h)(0x6960C32B)
 I (..\Lib\MF-config\Inc\mf_config.h)(0x6895664C)
 I (..\BSP\bsp_net4g.h)(0x69BB956E)
-I (..\BSP\bsp_btn.h)(0x69C3CBB0)
+I (..\BSP\bsp_btn.h)(0x69C796DD)
 I (..\BSP\bsp_bluetooth.h)(0x69C3C83D)
-I (..\BSP\bsp_w25qxx.h)(0x69B0C2D6)
+I (..\BSP\bsp_w25qxx.h)(0x69CB6ACF)
 I (..\User\bt_work.h)(0x697B7032)
-I (..\User\net4g_work.h)(0x69C5288B)
+I (..\User\net4g_work.h)(0x69CA85D1)
 I (..\Middleware\linked_list.h)(0x69AC32FB)
-I (..\Middleware\mqtt.h)(0x69B0C27B)
+I (..\Middleware\mqtt.h)(0x69CB69F5)
+I (..\Middleware\sleep.h)(0x69C9EA2A)
 I (D:\Keil_v5\ARM\ARMCC\include\math.h)(0x5E8E3CC2)
 F (..\Middleware\linked_list.c)(0x69629729)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\linked_list.o --omf_browse .\objects\linked_list.crf --depend .\objects\linked_list.d)
 I (..\Middleware\linked_list.h)(0x69AC32FB)
-I (..\BSP\bsp.h)(0x69AFEB55)
+I (..\BSP\bsp.h)(0x69C9E2F2)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_conf.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_adc.h)(0x69267D77)
@@ -486,27 +492,28 @@ I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vao.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vref.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vrefp.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_wwdt.h)(0x6895664C)
-I (..\Middleware\glb.h)(0x69C3DDA7)
+I (..\Middleware\glb.h)(0x69CB89B8)
 I (..\User\bt_work.h)(0x697B7032)
-I (..\User\net4g_work.h)(0x69C5288B)
-I (..\Middleware\display.h)(0x69606813)
-I (..\Middleware\mqtt.h)(0x69B0C27B)
+I (..\User\net4g_work.h)(0x69CA85D1)
+I (..\Middleware\display.h)(0x69C7ACC5)
+I (..\Middleware\mqtt.h)(0x69CB69F5)
+I (..\Middleware\sleep.h)(0x69C9EA2A)
 I (..\BSP\bsp_fm33_flash.h)(0x69AFE5BC)
 I (..\BSP\bsp_i2c.h)(0x69C3CD14)
-I (..\BSP\bsp_uart.h)(0x69A7DF76)
+I (..\BSP\bsp_uart.h)(0x69CB89B8)
 I (D:\Keil_v5\ARM\ARMCC\include\string.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x5E8E3CC2)
-I (..\BSP\bsp_lcd.h)(0x69C513E3)
+I (..\BSP\bsp_lcd.h)(0x69C7AD47)
 I (..\BSP\bsp_timer.h)(0x6960C32B)
 I (..\Lib\MF-config\Inc\mf_config.h)(0x6895664C)
 I (..\BSP\bsp_net4g.h)(0x69BB956E)
-I (..\BSP\bsp_btn.h)(0x69C3CBB0)
+I (..\BSP\bsp_btn.h)(0x69C796DD)
 I (..\BSP\bsp_bluetooth.h)(0x69C3C83D)
-I (..\BSP\bsp_w25qxx.h)(0x69B0C2D6)
-F (..\Middleware\mqtt.c)(0x69BCEDC1)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\mqtt.o --omf_browse .\objects\mqtt.crf --depend .\objects\mqtt.d)
-I (..\Middleware\glb.h)(0x69C3DDA7)
-I (..\BSP\bsp.h)(0x69AFEB55)
+I (..\BSP\bsp_w25qxx.h)(0x69CB6ACF)
+F (..\Middleware\mqtt.c)(0x69CB69F5)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\mqtt.o --omf_browse .\objects\mqtt.crf --depend .\objects\mqtt.d)
+I (..\Middleware\glb.h)(0x69CB89B8)
+I (..\BSP\bsp.h)(0x69C9E2F2)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_conf.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_adc.h)(0x69267D77)
@@ -559,27 +566,28 @@ I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vrefp.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_wwdt.h)(0x6895664C)
 I (..\BSP\bsp_fm33_flash.h)(0x69AFE5BC)
 I (..\BSP\bsp_i2c.h)(0x69C3CD14)
-I (..\BSP\bsp_uart.h)(0x69A7DF76)
+I (..\BSP\bsp_uart.h)(0x69CB89B8)
 I (D:\Keil_v5\ARM\ARMCC\include\string.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x5E8E3CC2)
-I (..\BSP\bsp_lcd.h)(0x69C513E3)
+I (..\BSP\bsp_lcd.h)(0x69C7AD47)
 I (..\BSP\bsp_timer.h)(0x6960C32B)
 I (..\Lib\MF-config\Inc\mf_config.h)(0x6895664C)
 I (..\BSP\bsp_net4g.h)(0x69BB956E)
-I (..\BSP\bsp_btn.h)(0x69C3CBB0)
+I (..\BSP\bsp_btn.h)(0x69C796DD)
 I (..\BSP\bsp_bluetooth.h)(0x69C3C83D)
-I (..\BSP\bsp_w25qxx.h)(0x69B0C2D6)
+I (..\BSP\bsp_w25qxx.h)(0x69CB6ACF)
 I (..\User\bt_work.h)(0x697B7032)
-I (..\User\net4g_work.h)(0x69C5288B)
+I (..\User\net4g_work.h)(0x69CA85D1)
 I (..\Middleware\linked_list.h)(0x69AC32FB)
-I (..\Middleware\display.h)(0x69606813)
-I (..\Middleware\mqtt.h)(0x69B0C27B)
+I (..\Middleware\display.h)(0x69C7ACC5)
+I (..\Middleware\mqtt.h)(0x69CB69F5)
+I (..\Middleware\sleep.h)(0x69C9EA2A)
 I (..\HMAC\inc\utils_hmac.h)(0x66947D6C)
 I (D:\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x5E8E3CC2)
-F (..\Middleware\ml307.c)(0x69C51C86)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\ml307.o --omf_browse .\objects\ml307.crf --depend .\objects\ml307.d)
+F (..\Middleware\ml307.c)(0x69CB92DA)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\ml307.o --omf_browse .\objects\ml307.crf --depend .\objects\ml307.d)
 I (..\BSP\bsp_net4g.h)(0x69BB956E)
-I (..\BSP\bsp.h)(0x69AFEB55)
+I (..\BSP\bsp.h)(0x69C9E2F2)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_conf.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_adc.h)(0x69267D77)
@@ -630,27 +638,102 @@ I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vao.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vref.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vrefp.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_wwdt.h)(0x6895664C)
-I (..\Middleware\glb.h)(0x69C3DDA7)
+I (..\Middleware\glb.h)(0x69CB89B8)
 I (..\User\bt_work.h)(0x697B7032)
-I (..\User\net4g_work.h)(0x69C5288B)
+I (..\User\net4g_work.h)(0x69CA85D1)
 I (..\Middleware\linked_list.h)(0x69AC32FB)
-I (..\Middleware\display.h)(0x69606813)
-I (..\Middleware\mqtt.h)(0x69B0C27B)
+I (..\Middleware\display.h)(0x69C7ACC5)
+I (..\Middleware\mqtt.h)(0x69CB69F5)
+I (..\Middleware\sleep.h)(0x69C9EA2A)
 I (..\BSP\bsp_fm33_flash.h)(0x69AFE5BC)
 I (..\BSP\bsp_i2c.h)(0x69C3CD14)
-I (..\BSP\bsp_uart.h)(0x69A7DF76)
+I (..\BSP\bsp_uart.h)(0x69CB89B8)
 I (D:\Keil_v5\ARM\ARMCC\include\string.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x5E8E3CC2)
-I (..\BSP\bsp_lcd.h)(0x69C513E3)
+I (..\BSP\bsp_lcd.h)(0x69C7AD47)
 I (..\BSP\bsp_timer.h)(0x6960C32B)
 I (..\Lib\MF-config\Inc\mf_config.h)(0x6895664C)
-I (..\BSP\bsp_btn.h)(0x69C3CBB0)
+I (..\BSP\bsp_btn.h)(0x69C796DD)
 I (..\BSP\bsp_bluetooth.h)(0x69C3C83D)
-I (..\BSP\bsp_w25qxx.h)(0x69B0C2D6)
+I (..\BSP\bsp_w25qxx.h)(0x69CB6ACF)
 I (..\Middleware\ml307.h)(0x69C3E5B5)
+F (..\Middleware\sleep.c)(0x69C9EFBA)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\sleep.o --omf_browse .\objects\sleep.crf --depend .\objects\sleep.d)
+I (..\Middleware\sleep.h)(0x69C9EA2A)
+I (..\BSP\bsp.h)(0x69C9E2F2)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_conf.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_adc.h)(0x69267D77)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_def.h)(0x6895664C)
+I (..\Lib\CMSIS\Device\FM\FM33xx\Include\fm33lg0xx.h)(0x6895664C)
+I (..\Lib\CMSIS\Device\FM\FM33xx\Include\core_cm0plus.h)(0x6895664C)
+I (D:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E8E3CC2)
+I (..\Lib\CMSIS\Device\FM\FM33xx\Include\core_cminstr.h)(0x6895664C)
+I (..\Lib\CMSIS\Device\FM\FM33xx\Include\core_cmfunc.h)(0x6895664C)
+I (..\Lib\CMSIS\Device\FM\FM33xx\Include\system_fm33lg0xx.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33_assert.h)(0x6895664C)
+I (D:\Keil_v5\ARM\ARMCC\include\stddef.h)(0x5E8E3CC2)
+I (D:\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x5E8E3CC2)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_aes.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_atim.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_bstim16.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_bstim32.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_can.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_cdif.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_cmu.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_comp.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_crc.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_dac.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_divas.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_dma.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_exti.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_flash.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_gpio.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_gptim.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_i2c.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_iwdt.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_lcd.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_lptim16.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_lptim32.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_lpuart.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_opa.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_pgl.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_pmu.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_rmu.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_rng.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_rtca.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_rtcb.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_spi.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_svd.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_u7816.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_uart.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vao.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vref.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vrefp.h)(0x6895664C)
+I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_wwdt.h)(0x6895664C)
+I (..\Middleware\glb.h)(0x69CB89B8)
+I (..\User\bt_work.h)(0x697B7032)
+I (..\User\net4g_work.h)(0x69CA85D1)
+I (..\Middleware\linked_list.h)(0x69AC32FB)
+I (..\Middleware\display.h)(0x69C7ACC5)
+I (..\Middleware\mqtt.h)(0x69CB69F5)
+I (..\BSP\bsp_fm33_flash.h)(0x69AFE5BC)
+I (..\BSP\bsp_i2c.h)(0x69C3CD14)
+I (..\BSP\bsp_uart.h)(0x69CB89B8)
+I (D:\Keil_v5\ARM\ARMCC\include\string.h)(0x5E8E3CC2)
+I (D:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x5E8E3CC2)
+I (D:\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x5E8E3CC2)
+I (..\BSP\bsp_lcd.h)(0x69C7AD47)
+I (..\BSP\bsp_timer.h)(0x6960C32B)
+I (..\Lib\MF-config\Inc\mf_config.h)(0x6895664C)
+I (..\BSP\bsp_net4g.h)(0x69BB956E)
+I (..\BSP\bsp_btn.h)(0x69C796DD)
+I (..\BSP\bsp_bluetooth.h)(0x69C3C83D)
+I (..\BSP\bsp_w25qxx.h)(0x69CB6ACF)
+I (..\User\main.h)(0x69BAB7FF)
+I (D:\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x5E8E3CC2)
 F (..\BSP\bsp.c)(0x6965D54B)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\bsp.o --omf_browse .\objects\bsp.crf --depend .\objects\bsp.d)
-I (..\BSP\bsp.h)(0x69AFEB55)
+I (..\BSP\bsp.h)(0x69C9E2F2)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_conf.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_adc.h)(0x69267D77)
@@ -701,28 +784,29 @@ I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vao.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vref.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vrefp.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_wwdt.h)(0x6895664C)
-I (..\Middleware\glb.h)(0x69C3DDA7)
+I (..\Middleware\glb.h)(0x69CB89B8)
 I (..\User\bt_work.h)(0x697B7032)
-I (..\User\net4g_work.h)(0x69C5288B)
+I (..\User\net4g_work.h)(0x69CA85D1)
 I (..\Middleware\linked_list.h)(0x69AC32FB)
-I (..\Middleware\display.h)(0x69606813)
-I (..\Middleware\mqtt.h)(0x69B0C27B)
+I (..\Middleware\display.h)(0x69C7ACC5)
+I (..\Middleware\mqtt.h)(0x69CB69F5)
+I (..\Middleware\sleep.h)(0x69C9EA2A)
 I (..\BSP\bsp_fm33_flash.h)(0x69AFE5BC)
 I (..\BSP\bsp_i2c.h)(0x69C3CD14)
-I (..\BSP\bsp_uart.h)(0x69A7DF76)
+I (..\BSP\bsp_uart.h)(0x69CB89B8)
 I (D:\Keil_v5\ARM\ARMCC\include\string.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x5E8E3CC2)
-I (..\BSP\bsp_lcd.h)(0x69C513E3)
+I (..\BSP\bsp_lcd.h)(0x69C7AD47)
 I (..\BSP\bsp_timer.h)(0x6960C32B)
 I (..\Lib\MF-config\Inc\mf_config.h)(0x6895664C)
 I (..\BSP\bsp_net4g.h)(0x69BB956E)
-I (..\BSP\bsp_btn.h)(0x69C3CBB0)
+I (..\BSP\bsp_btn.h)(0x69C796DD)
 I (..\BSP\bsp_bluetooth.h)(0x69C3C83D)
-I (..\BSP\bsp_w25qxx.h)(0x69B0C2D6)
+I (..\BSP\bsp_w25qxx.h)(0x69CB6ACF)
 F (..\BSP\bsp_lcd.c)(0x69C5272B)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\bsp_lcd.o --omf_browse .\objects\bsp_lcd.crf --depend .\objects\bsp_lcd.d)
-I (..\BSP\bsp_lcd.h)(0x69C513E3)
-I (..\BSP\bsp.h)(0x69AFEB55)
+I (..\BSP\bsp_lcd.h)(0x69C7AD47)
+I (..\BSP\bsp.h)(0x69C9E2F2)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_conf.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_adc.h)(0x69267D77)
@@ -773,26 +857,27 @@ I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vao.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vref.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vrefp.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_wwdt.h)(0x6895664C)
-I (..\Middleware\glb.h)(0x69C3DDA7)
+I (..\Middleware\glb.h)(0x69CB89B8)
 I (..\User\bt_work.h)(0x697B7032)
-I (..\User\net4g_work.h)(0x69C5288B)
+I (..\User\net4g_work.h)(0x69CA85D1)
 I (..\Middleware\linked_list.h)(0x69AC32FB)
-I (..\Middleware\display.h)(0x69606813)
-I (..\Middleware\mqtt.h)(0x69B0C27B)
+I (..\Middleware\display.h)(0x69C7ACC5)
+I (..\Middleware\mqtt.h)(0x69CB69F5)
+I (..\Middleware\sleep.h)(0x69C9EA2A)
 I (..\BSP\bsp_fm33_flash.h)(0x69AFE5BC)
 I (..\BSP\bsp_i2c.h)(0x69C3CD14)
-I (..\BSP\bsp_uart.h)(0x69A7DF76)
+I (..\BSP\bsp_uart.h)(0x69CB89B8)
 I (D:\Keil_v5\ARM\ARMCC\include\string.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x5E8E3CC2)
 I (..\BSP\bsp_timer.h)(0x6960C32B)
 I (..\Lib\MF-config\Inc\mf_config.h)(0x6895664C)
 I (..\BSP\bsp_net4g.h)(0x69BB956E)
-I (..\BSP\bsp_btn.h)(0x69C3CBB0)
+I (..\BSP\bsp_btn.h)(0x69C796DD)
 I (..\BSP\bsp_bluetooth.h)(0x69C3C83D)
-I (..\BSP\bsp_w25qxx.h)(0x69B0C2D6)
-F (..\BSP\bsp_uart.c)(0x69C3C9CF)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\bsp_uart.o --omf_browse .\objects\bsp_uart.crf --depend .\objects\bsp_uart.d)
-I (..\BSP\bsp_uart.h)(0x69A7DF76)
+I (..\BSP\bsp_w25qxx.h)(0x69CB6ACF)
+F (..\BSP\bsp_uart.c)(0x69CA401C)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\bsp_uart.o --omf_browse .\objects\bsp_uart.crf --depend .\objects\bsp_uart.d)
+I (..\BSP\bsp_uart.h)(0x69CB89B8)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_conf.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_adc.h)(0x69267D77)
@@ -844,22 +929,23 @@ I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vref.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vrefp.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_wwdt.h)(0x6895664C)
 I (D:\Keil_v5\ARM\ARMCC\include\string.h)(0x5E8E3CC2)
-I (..\Middleware\glb.h)(0x69C3DDA7)
-I (..\BSP\bsp.h)(0x69AFEB55)
+I (..\Middleware\glb.h)(0x69CB89B8)
+I (..\BSP\bsp.h)(0x69C9E2F2)
 I (..\BSP\bsp_fm33_flash.h)(0x69AFE5BC)
 I (..\BSP\bsp_i2c.h)(0x69C3CD14)
-I (..\BSP\bsp_lcd.h)(0x69C513E3)
+I (..\BSP\bsp_lcd.h)(0x69C7AD47)
 I (..\BSP\bsp_timer.h)(0x6960C32B)
 I (..\Lib\MF-config\Inc\mf_config.h)(0x6895664C)
 I (..\BSP\bsp_net4g.h)(0x69BB956E)
-I (..\BSP\bsp_btn.h)(0x69C3CBB0)
+I (..\BSP\bsp_btn.h)(0x69C796DD)
 I (..\BSP\bsp_bluetooth.h)(0x69C3C83D)
-I (..\BSP\bsp_w25qxx.h)(0x69B0C2D6)
+I (..\BSP\bsp_w25qxx.h)(0x69CB6ACF)
 I (..\User\bt_work.h)(0x697B7032)
-I (..\User\net4g_work.h)(0x69C5288B)
+I (..\User\net4g_work.h)(0x69CA85D1)
 I (..\Middleware\linked_list.h)(0x69AC32FB)
-I (..\Middleware\display.h)(0x69606813)
-I (..\Middleware\mqtt.h)(0x69B0C27B)
+I (..\Middleware\display.h)(0x69C7ACC5)
+I (..\Middleware\mqtt.h)(0x69CB69F5)
+I (..\Middleware\sleep.h)(0x69C9EA2A)
 I (D:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x5E8E3CC2)
 F (..\BSP\bsp_timer.c)(0x69ACDF4D)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\bsp_timer.o --omf_browse .\objects\bsp_timer.crf --depend .\objects\bsp_timer.d)
@@ -915,27 +1001,28 @@ I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vao.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vref.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vrefp.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_wwdt.h)(0x6895664C)
-I (..\Middleware\glb.h)(0x69C3DDA7)
-I (..\BSP\bsp.h)(0x69AFEB55)
+I (..\Middleware\glb.h)(0x69CB89B8)
+I (..\BSP\bsp.h)(0x69C9E2F2)
 I (..\BSP\bsp_fm33_flash.h)(0x69AFE5BC)
 I (..\BSP\bsp_i2c.h)(0x69C3CD14)
-I (..\BSP\bsp_uart.h)(0x69A7DF76)
+I (..\BSP\bsp_uart.h)(0x69CB89B8)
 I (D:\Keil_v5\ARM\ARMCC\include\string.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x5E8E3CC2)
-I (..\BSP\bsp_lcd.h)(0x69C513E3)
+I (..\BSP\bsp_lcd.h)(0x69C7AD47)
 I (..\BSP\bsp_net4g.h)(0x69BB956E)
-I (..\BSP\bsp_btn.h)(0x69C3CBB0)
+I (..\BSP\bsp_btn.h)(0x69C796DD)
 I (..\BSP\bsp_bluetooth.h)(0x69C3C83D)
-I (..\BSP\bsp_w25qxx.h)(0x69B0C2D6)
+I (..\BSP\bsp_w25qxx.h)(0x69CB6ACF)
 I (..\User\bt_work.h)(0x697B7032)
-I (..\User\net4g_work.h)(0x69C5288B)
+I (..\User\net4g_work.h)(0x69CA85D1)
 I (..\Middleware\linked_list.h)(0x69AC32FB)
-I (..\Middleware\display.h)(0x69606813)
-I (..\Middleware\mqtt.h)(0x69B0C27B)
+I (..\Middleware\display.h)(0x69C7ACC5)
+I (..\Middleware\mqtt.h)(0x69CB69F5)
+I (..\Middleware\sleep.h)(0x69C9EA2A)
 F (..\BSP\bsp_i2c.c)(0x69C3D106)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\bsp_i2c.o --omf_browse .\objects\bsp_i2c.crf --depend .\objects\bsp_i2c.d)
 I (..\User\pressure_sensor.h)(0x69C3CF57)
-I (..\BSP\bsp.h)(0x69AFEB55)
+I (..\BSP\bsp.h)(0x69C9E2F2)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_conf.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_adc.h)(0x69267D77)
@@ -986,28 +1073,29 @@ I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vao.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vref.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vrefp.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_wwdt.h)(0x6895664C)
-I (..\Middleware\glb.h)(0x69C3DDA7)
+I (..\Middleware\glb.h)(0x69CB89B8)
 I (..\User\bt_work.h)(0x697B7032)
-I (..\User\net4g_work.h)(0x69C5288B)
+I (..\User\net4g_work.h)(0x69CA85D1)
 I (..\Middleware\linked_list.h)(0x69AC32FB)
-I (..\Middleware\display.h)(0x69606813)
-I (..\Middleware\mqtt.h)(0x69B0C27B)
+I (..\Middleware\display.h)(0x69C7ACC5)
+I (..\Middleware\mqtt.h)(0x69CB69F5)
+I (..\Middleware\sleep.h)(0x69C9EA2A)
 I (..\BSP\bsp_fm33_flash.h)(0x69AFE5BC)
 I (..\BSP\bsp_i2c.h)(0x69C3CD14)
-I (..\BSP\bsp_uart.h)(0x69A7DF76)
+I (..\BSP\bsp_uart.h)(0x69CB89B8)
 I (D:\Keil_v5\ARM\ARMCC\include\string.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x5E8E3CC2)
-I (..\BSP\bsp_lcd.h)(0x69C513E3)
+I (..\BSP\bsp_lcd.h)(0x69C7AD47)
 I (..\BSP\bsp_timer.h)(0x6960C32B)
 I (..\Lib\MF-config\Inc\mf_config.h)(0x6895664C)
 I (..\BSP\bsp_net4g.h)(0x69BB956E)
-I (..\BSP\bsp_btn.h)(0x69C3CBB0)
+I (..\BSP\bsp_btn.h)(0x69C796DD)
 I (..\BSP\bsp_bluetooth.h)(0x69C3C83D)
-I (..\BSP\bsp_w25qxx.h)(0x69B0C2D6)
+I (..\BSP\bsp_w25qxx.h)(0x69CB6ACF)
 F (..\BSP\bsp_net4g.c)(0x69C3C980)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\bsp_net4g.o --omf_browse .\objects\bsp_net4g.crf --depend .\objects\bsp_net4g.d)
 I (..\BSP\bsp_net4g.h)(0x69BB956E)
-I (..\BSP\bsp.h)(0x69AFEB55)
+I (..\BSP\bsp.h)(0x69C9E2F2)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_conf.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_adc.h)(0x69267D77)
@@ -1058,28 +1146,29 @@ I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vao.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vref.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vrefp.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_wwdt.h)(0x6895664C)
-I (..\Middleware\glb.h)(0x69C3DDA7)
+I (..\Middleware\glb.h)(0x69CB89B8)
 I (..\User\bt_work.h)(0x697B7032)
-I (..\User\net4g_work.h)(0x69C5288B)
+I (..\User\net4g_work.h)(0x69CA85D1)
 I (..\Middleware\linked_list.h)(0x69AC32FB)
-I (..\Middleware\display.h)(0x69606813)
-I (..\Middleware\mqtt.h)(0x69B0C27B)
+I (..\Middleware\display.h)(0x69C7ACC5)
+I (..\Middleware\mqtt.h)(0x69CB69F5)
+I (..\Middleware\sleep.h)(0x69C9EA2A)
 I (..\BSP\bsp_fm33_flash.h)(0x69AFE5BC)
 I (..\BSP\bsp_i2c.h)(0x69C3CD14)
-I (..\BSP\bsp_uart.h)(0x69A7DF76)
+I (..\BSP\bsp_uart.h)(0x69CB89B8)
 I (D:\Keil_v5\ARM\ARMCC\include\string.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x5E8E3CC2)
-I (..\BSP\bsp_lcd.h)(0x69C513E3)
+I (..\BSP\bsp_lcd.h)(0x69C7AD47)
 I (..\BSP\bsp_timer.h)(0x6960C32B)
 I (..\Lib\MF-config\Inc\mf_config.h)(0x6895664C)
-I (..\BSP\bsp_btn.h)(0x69C3CBB0)
+I (..\BSP\bsp_btn.h)(0x69C796DD)
 I (..\BSP\bsp_bluetooth.h)(0x69C3C83D)
-I (..\BSP\bsp_w25qxx.h)(0x69B0C2D6)
+I (..\BSP\bsp_w25qxx.h)(0x69CB6ACF)
 I (..\Middleware\ml307.h)(0x69C3E5B5)
-F (..\BSP\bsp_btn.c)(0x69C3CCC4)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\bsp_btn.o --omf_browse .\objects\bsp_btn.crf --depend .\objects\bsp_btn.d)
-I (..\BSP\bsp_btn.h)(0x69C3CBB0)
-I (..\BSP\bsp.h)(0x69AFEB55)
+F (..\BSP\bsp_btn.c)(0x69C9EEE4)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\bsp_btn.o --omf_browse .\objects\bsp_btn.crf --depend .\objects\bsp_btn.d)
+I (..\BSP\bsp_btn.h)(0x69C796DD)
+I (..\BSP\bsp.h)(0x69C9E2F2)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_conf.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_adc.h)(0x69267D77)
@@ -1130,27 +1219,28 @@ I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vao.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vref.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vrefp.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_wwdt.h)(0x6895664C)
-I (..\Middleware\glb.h)(0x69C3DDA7)
+I (..\Middleware\glb.h)(0x69CB89B8)
 I (..\User\bt_work.h)(0x697B7032)
-I (..\User\net4g_work.h)(0x69C5288B)
+I (..\User\net4g_work.h)(0x69CA85D1)
 I (..\Middleware\linked_list.h)(0x69AC32FB)
-I (..\Middleware\display.h)(0x69606813)
-I (..\Middleware\mqtt.h)(0x69B0C27B)
+I (..\Middleware\display.h)(0x69C7ACC5)
+I (..\Middleware\mqtt.h)(0x69CB69F5)
+I (..\Middleware\sleep.h)(0x69C9EA2A)
 I (..\BSP\bsp_fm33_flash.h)(0x69AFE5BC)
 I (..\BSP\bsp_i2c.h)(0x69C3CD14)
-I (..\BSP\bsp_uart.h)(0x69A7DF76)
+I (..\BSP\bsp_uart.h)(0x69CB89B8)
 I (D:\Keil_v5\ARM\ARMCC\include\string.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x5E8E3CC2)
-I (..\BSP\bsp_lcd.h)(0x69C513E3)
+I (..\BSP\bsp_lcd.h)(0x69C7AD47)
 I (..\BSP\bsp_timer.h)(0x6960C32B)
 I (..\Lib\MF-config\Inc\mf_config.h)(0x6895664C)
 I (..\BSP\bsp_net4g.h)(0x69BB956E)
 I (..\BSP\bsp_bluetooth.h)(0x69C3C83D)
-I (..\BSP\bsp_w25qxx.h)(0x69B0C2D6)
+I (..\BSP\bsp_w25qxx.h)(0x69CB6ACF)
 F (..\BSP\bsp_bluetooth.c)(0x69C3C916)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\bsp_bluetooth.o --omf_browse .\objects\bsp_bluetooth.crf --depend .\objects\bsp_bluetooth.d)
 I (..\BSP\bsp_bluetooth.h)(0x69C3C83D)
-I (..\BSP\bsp.h)(0x69AFEB55)
+I (..\BSP\bsp.h)(0x69C9E2F2)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_conf.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_adc.h)(0x69267D77)
@@ -1201,27 +1291,28 @@ I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vao.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vref.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vrefp.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_wwdt.h)(0x6895664C)
-I (..\Middleware\glb.h)(0x69C3DDA7)
+I (..\Middleware\glb.h)(0x69CB89B8)
 I (..\User\bt_work.h)(0x697B7032)
-I (..\User\net4g_work.h)(0x69C5288B)
+I (..\User\net4g_work.h)(0x69CA85D1)
 I (..\Middleware\linked_list.h)(0x69AC32FB)
-I (..\Middleware\display.h)(0x69606813)
-I (..\Middleware\mqtt.h)(0x69B0C27B)
+I (..\Middleware\display.h)(0x69C7ACC5)
+I (..\Middleware\mqtt.h)(0x69CB69F5)
+I (..\Middleware\sleep.h)(0x69C9EA2A)
 I (..\BSP\bsp_fm33_flash.h)(0x69AFE5BC)
 I (..\BSP\bsp_i2c.h)(0x69C3CD14)
-I (..\BSP\bsp_uart.h)(0x69A7DF76)
+I (..\BSP\bsp_uart.h)(0x69CB89B8)
 I (D:\Keil_v5\ARM\ARMCC\include\string.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x5E8E3CC2)
-I (..\BSP\bsp_lcd.h)(0x69C513E3)
+I (..\BSP\bsp_lcd.h)(0x69C7AD47)
 I (..\BSP\bsp_timer.h)(0x6960C32B)
 I (..\Lib\MF-config\Inc\mf_config.h)(0x6895664C)
 I (..\BSP\bsp_net4g.h)(0x69BB956E)
-I (..\BSP\bsp_btn.h)(0x69C3CBB0)
-I (..\BSP\bsp_w25qxx.h)(0x69B0C2D6)
-F (..\BSP\bsp_w25qxx.c)(0x69C3DE92)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\bsp_w25qxx.o --omf_browse .\objects\bsp_w25qxx.crf --depend .\objects\bsp_w25qxx.d)
-I (..\BSP\bsp_w25qxx.h)(0x69B0C2D6)
-I (..\BSP\bsp.h)(0x69AFEB55)
+I (..\BSP\bsp_btn.h)(0x69C796DD)
+I (..\BSP\bsp_w25qxx.h)(0x69CB6ACF)
+F (..\BSP\bsp_w25qxx.c)(0x69CB6C32)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\bsp_w25qxx.o --omf_browse .\objects\bsp_w25qxx.crf --depend .\objects\bsp_w25qxx.d)
+I (..\BSP\bsp_w25qxx.h)(0x69CB6ACF)
+I (..\BSP\bsp.h)(0x69C9E2F2)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_conf.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_adc.h)(0x69267D77)
@@ -1272,23 +1363,24 @@ I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vao.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vref.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vrefp.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_wwdt.h)(0x6895664C)
-I (..\Middleware\glb.h)(0x69C3DDA7)
+I (..\Middleware\glb.h)(0x69CB89B8)
 I (..\User\bt_work.h)(0x697B7032)
-I (..\User\net4g_work.h)(0x69C5288B)
+I (..\User\net4g_work.h)(0x69CA85D1)
 I (..\Middleware\linked_list.h)(0x69AC32FB)
-I (..\Middleware\display.h)(0x69606813)
-I (..\Middleware\mqtt.h)(0x69B0C27B)
+I (..\Middleware\display.h)(0x69C7ACC5)
+I (..\Middleware\mqtt.h)(0x69CB69F5)
+I (..\Middleware\sleep.h)(0x69C9EA2A)
 I (..\BSP\bsp_fm33_flash.h)(0x69AFE5BC)
 I (..\BSP\bsp_i2c.h)(0x69C3CD14)
-I (..\BSP\bsp_uart.h)(0x69A7DF76)
+I (..\BSP\bsp_uart.h)(0x69CB89B8)
 I (D:\Keil_v5\ARM\ARMCC\include\string.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x5E8E3CC2)
-I (..\BSP\bsp_lcd.h)(0x69C513E3)
+I (..\BSP\bsp_lcd.h)(0x69C7AD47)
 I (..\BSP\bsp_timer.h)(0x6960C32B)
 I (..\Lib\MF-config\Inc\mf_config.h)(0x6895664C)
 I (..\BSP\bsp_net4g.h)(0x69BB956E)
-I (..\BSP\bsp_btn.h)(0x69C3CBB0)
+I (..\BSP\bsp_btn.h)(0x69C796DD)
 I (..\BSP\bsp_bluetooth.h)(0x69C3C83D)
 F (..\BSP\bsp_fm33_flash.c)(0x69AE8A21)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\bsp_fm33_flash.o --omf_browse .\objects\bsp_fm33_flash.crf --depend .\objects\bsp_fm33_flash.d)
 I (..\BSP\bsp_fm33_flash.h)(0x69AFE5BC)
@@ -1343,25 +1435,26 @@ I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vref.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vrefp.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_wwdt.h)(0x6895664C)
 I (D:\Keil_v5\ARM\ARMCC\include\string.h)(0x5E8E3CC2)
-I (..\Middleware\glb.h)(0x69C3DDA7)
-I (..\BSP\bsp.h)(0x69AFEB55)
+I (..\Middleware\glb.h)(0x69CB89B8)
+I (..\BSP\bsp.h)(0x69C9E2F2)
 I (..\BSP\bsp_i2c.h)(0x69C3CD14)
-I (..\BSP\bsp_uart.h)(0x69A7DF76)
+I (..\BSP\bsp_uart.h)(0x69CB89B8)
 I (D:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x5E8E3CC2)
-I (..\BSP\bsp_lcd.h)(0x69C513E3)
+I (..\BSP\bsp_lcd.h)(0x69C7AD47)
 I (..\BSP\bsp_timer.h)(0x6960C32B)
 I (..\Lib\MF-config\Inc\mf_config.h)(0x6895664C)
 I (..\BSP\bsp_net4g.h)(0x69BB956E)
-I (..\BSP\bsp_btn.h)(0x69C3CBB0)
+I (..\BSP\bsp_btn.h)(0x69C796DD)
 I (..\BSP\bsp_bluetooth.h)(0x69C3C83D)
-I (..\BSP\bsp_w25qxx.h)(0x69B0C2D6)
+I (..\BSP\bsp_w25qxx.h)(0x69CB6ACF)
 I (..\User\bt_work.h)(0x697B7032)
-I (..\User\net4g_work.h)(0x69C5288B)
+I (..\User\net4g_work.h)(0x69CA85D1)
 I (..\Middleware\linked_list.h)(0x69AC32FB)
-I (..\Middleware\display.h)(0x69606813)
-I (..\Middleware\mqtt.h)(0x69B0C27B)
-F (..\Lib\FM33LG0xx_FL_Driver\Src\fm33lg0xx_fl.c)(0x69629FAA)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\fm33lg0xx_fl.o --omf_browse .\objects\fm33lg0xx_fl.crf --depend .\objects\fm33lg0xx_fl.d)
+I (..\Middleware\display.h)(0x69C7ACC5)
+I (..\Middleware\mqtt.h)(0x69CB69F5)
+I (..\Middleware\sleep.h)(0x69C9EA2A)
+F (..\Lib\FM33LG0xx_FL_Driver\Src\fm33lg0xx_fl.c)(0x69C9EF97)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\fm33lg0xx_fl.o --omf_browse .\objects\fm33lg0xx_fl.crf --depend .\objects\fm33lg0xx_fl.d)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_conf.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_adc.h)(0x69267D77)
@@ -3197,7 +3290,7 @@ I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vao.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vref.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vrefp.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_wwdt.h)(0x6895664C)
-F (..\Lib\CMSIS\Device\FM\FM33xx\Source\system_fm33lg0xx.c)(0x6895664C)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\system_fm33lg0xx.o --omf_browse .\objects\system_fm33lg0xx.crf --depend .\objects\system_fm33lg0xx.d)
+F (..\Lib\CMSIS\Device\FM\FM33xx\Source\system_fm33lg0xx.c)(0x69CB7119)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\system_fm33lg0xx.o --omf_browse .\objects\system_fm33lg0xx.crf --depend .\objects\system_fm33lg0xx.d)
 I (..\Lib\CMSIS\Device\FM\FM33xx\Include\system_fm33lg0xx.h)(0x6895664C)
 I (D:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x5E8E3CC2)
 I (..\Lib\CMSIS\Device\FM\FM33xx\Include\fm33lg0xx.h)(0x6895664C)
@@ -3205,7 +3298,7 @@ I (..\Lib\CMSIS\Device\FM\FM33xx\Include\core_cm0plus.h)(0x6895664C)
 I (..\Lib\CMSIS\Device\FM\FM33xx\Include\core_cminstr.h)(0x6895664C)
 I (..\Lib\CMSIS\Device\FM\FM33xx\Include\core_cmfunc.h)(0x6895664C)
 F (..\Lib\CMSIS\Device\FM\FM33xx\Source\Templates\ARM\startup_fm33lg0xx.s)(0x6895664C)(--cpu Cortex-M0 -g --apcs=interwork --pd "__MICROLIB SETA 1"-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include--pd "__UVISION_VERSION SETA 534" --pd "FM33LG0xx SETA 1"--list .\listings\startup_fm33lg0xx.lst --xref -o .\objects\startup_fm33lg0xx.o --depend .\objects\startup_fm33lg0xx.d)
-F (..\Lib\MF-config\Src\mf_config.c)(0x697F2740)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\mf_config.o --omf_browse .\objects\mf_config.crf --depend .\objects\mf_config.d)
+F (..\Lib\MF-config\Src\mf_config.c)(0x69CA3ACC)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\mf_config.o --omf_browse .\objects\mf_config.crf --depend .\objects\mf_config.d)
 I (..\Lib\MF-config\Inc\mf_config.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_conf.h)(0x6895664C)
@@ -3257,25 +3350,26 @@ I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vao.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vref.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_vrefp.h)(0x6895664C)
 I (..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_wwdt.h)(0x6895664C)
-I (..\Middleware\glb.h)(0x69C3DDA7)
-I (..\BSP\bsp.h)(0x69AFEB55)
+I (..\Middleware\glb.h)(0x69CB89B8)
+I (..\BSP\bsp.h)(0x69C9E2F2)
 I (..\BSP\bsp_fm33_flash.h)(0x69AFE5BC)
 I (..\BSP\bsp_i2c.h)(0x69C3CD14)
-I (..\BSP\bsp_uart.h)(0x69A7DF76)
+I (..\BSP\bsp_uart.h)(0x69CB89B8)
 I (D:\Keil_v5\ARM\ARMCC\include\string.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x5E8E3CC2)
 I (D:\Keil_v5\ARM\ARMCC\include\stdarg.h)(0x5E8E3CC2)
-I (..\BSP\bsp_lcd.h)(0x69C513E3)
+I (..\BSP\bsp_lcd.h)(0x69C7AD47)
 I (..\BSP\bsp_timer.h)(0x6960C32B)
 I (..\BSP\bsp_net4g.h)(0x69BB956E)
-I (..\BSP\bsp_btn.h)(0x69C3CBB0)
+I (..\BSP\bsp_btn.h)(0x69C796DD)
 I (..\BSP\bsp_bluetooth.h)(0x69C3C83D)
-I (..\BSP\bsp_w25qxx.h)(0x69B0C2D6)
+I (..\BSP\bsp_w25qxx.h)(0x69CB6ACF)
 I (..\User\bt_work.h)(0x697B7032)
-I (..\User\net4g_work.h)(0x69C5288B)
+I (..\User\net4g_work.h)(0x69CA85D1)
 I (..\Middleware\linked_list.h)(0x69AC32FB)
-I (..\Middleware\display.h)(0x69606813)
-I (..\Middleware\mqtt.h)(0x69B0C27B)
+I (..\Middleware\display.h)(0x69C7ACC5)
+I (..\Middleware\mqtt.h)(0x69CB69F5)
+I (..\Middleware\sleep.h)(0x69C9EA2A)
 F (..\HMAC\scr\utils_hmac.c)(0x69B12EFA)(--c99 -c --cpu Cortex-M0 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I ..\BSP -I ..\Lib\MF-config\Inc -I ..\Lib\FM33LG0xx_FL_Driver\Inc -I ..\Lib\CMSIS\Inculde -I ..\Lib\MF-config\Inc -I ..\Middleware -I ..\User -I ..\Lib\CMSIS\Device\FM\FM33xx\Include -I ..\HMAC\inc --locale=english-ID:\Users\cpdyj\AppData\Local\Arm\Packs\FMSH\FM33LG0XX_DFP\3.0.1\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="534" -DFM33LG0xx -DFM33LG0XX -DUSE_FULL_ASSERT-o .\objects\utils_hmac.o --omf_browse .\objects\utils_hmac.crf --depend .\objects\utils_hmac.d)
 I (..\HMAC\inc\utils_hmac.h)(0x66947D6C)
 I (D:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x5E8E3CC2)

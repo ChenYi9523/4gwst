@@ -189,6 +189,12 @@ void subEvent_debug_rx_analysis(uint8_t *data , uint16_t len)
         my_printf("[debug]:4G ON.\r\n");
         NET4G_PWR_ON();
     }
+		else if ((findStr((const char*)data, "restart", 1) != 0) || (findStr((const char*)data, "RESTART", 1) != 0))
+    {
+        my_printf("[debug]:RESTART!!!\r\n");
+				FL_DelayMs(200);
+				NVIC_SystemReset();  // µ¥Æ¬»ú¸´Î»
+    }
 }
 
 #if 1

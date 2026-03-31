@@ -55,15 +55,16 @@ uint8_t W25Qxx_IsBusy(void) {
     return (sr1 & W25QXX_STATUS_BUSY) ? 1 : 0;
 }
 
-void W25Qxx_WaitNotBusy(uint32_t timeout_ms) {
+uint8_t W25Qxx_WaitNotBusy(uint32_t timeout_ms) {
     uint32_t start = sys.time.run_timer;
     while (W25Qxx_IsBusy()) {
         if ((sys.time.run_timer - start) >= timeout_ms) {
             my_printf("[W25Qxx] Wait timeout!\n");
-            return;
+            return 0;
         }
         FL_DelayMs(1);
     }
+		return 1;
 }
 
 // ───────────────────────────────────────────────
@@ -205,7 +206,52 @@ uint8_t W25Qxx_BlockErase_64K(uint32_t addr) {
 }
 
 
+/**
+ * @brief  使用 64KB Block Erase 擦除多个连续块
+ * @param  addr  起始地址，必须是 64KB 对齐（低16位为0）
+ * @param  size  要擦除的大小（字节），必须是 64*1024 的整数倍
+ * @return 0 = 成功，其他 = 失败
+ */
+uint8_t W25Qxx_BlockErase_Multiple_64K(uint32_t addr, uint32_t size)
+{
+    uint32_t num_blocks;
 
+    /* 参数合法性检查 */
+    if (size == 0 || (size % (64 * 1024)) != 0) {
+        printf("[W25QXX] Error: size must be multiple of 64KB\r\n");
+        return 1;
+    }
+    if (addr & 0xFFFF) {        // 检查 64KB 对齐
+        printf("[W25QXX] Error: addr 0x%08X is not 64KB aligned!\r\n", addr);
+        return 1;
+    }
+
+    num_blocks = size / (64 * 1024);
+
+    for (uint32_t i = 0; i < num_blocks; i++)
+    {
+        uint32_t current_addr = addr + i * 64 * 1024;
+
+        /* 1. 等待 Flash 空闲 */
+        W25Qxx_WaitNotBusy(200);
+
+        /* 2. 执行擦除 */
+        if (W25Qxx_BlockErase_64K(current_addr) != 0) {
+            printf("[W25QXX] 64KB Block Erase failed at 0x%08X\r\n", current_addr);
+            return 1;
+        }
+
+        /* 3. 等待本次 Block 擦除完成（关键！） */
+        if (W25Qxx_WaitNotBusy(5000) != 1) {   // 超时返回为0
+            printf("[W25QXX] WaitNotBusy timeout at 0x%08X\r\n", current_addr);
+            return 2;
+        }
+    }
+
+    printf("64KB Multiple Block Erase OK: 0x%08X + %uKB (%u blocks)\r\n",
+           addr, size/1024, num_blocks);
+    return 0;
+}
 
 
 // ───────────────────────────────────────────────
@@ -320,6 +366,11 @@ uint8_t W25Qxx_Update(uint32_t addr, const uint8_t *buf, uint32_t len)
 
     return ret;
 }
+
+
+
+
+
 
 
 
