@@ -1,8 +1,11 @@
+
+#include "bsp_w25qxx.h"
 #include "bsp_net4g.h"
 #include "net4g_work.h"
 #include "ml307.h"
 #include <string.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 static uint8_t rx_buf[ML307_RX_BUF_SIZE];
 static uint16_t rx_idx = 0;
@@ -62,7 +65,7 @@ static bool wait_response(const char *expect, uint32_t timeout_ms)
 static bool send_at_ok_only(const char *cmd, uint32_t timeout)
 {
     clear_rx_buf();
-//    my_printf(">>>>>temp:cmd is\t%s\r\n len is %d.\r\n", (uint8_t *)cmd, strlen(cmd));
+    my_printf("[4G TX]:cmd is\t%s\r\n len is %d.\r\n", (uint8_t *)cmd, strlen(cmd));
     dma_uart0_tx((uint8_t *)cmd, strlen(cmd));
     return wait_response("OK", timeout);
 }
@@ -71,7 +74,7 @@ static bool send_at_ok_only(const char *cmd, uint32_t timeout)
 static bool send_at(const char *cmd, const char *expect, uint32_t timeout)
 {
     clear_rx_buf();
-//    my_printf(">>>>>temp:cmd is\t%s\r\n len is %d.\r\n", (uint8_t *)cmd, strlen(cmd));
+    my_printf("[4G TX]:cmd is\t%s\r\n len is %d.\r\n", (uint8_t *)cmd, strlen(cmd));
     dma_uart0_tx((uint8_t *)cmd, strlen(cmd));
     return wait_response(expect, timeout);
 }
@@ -98,7 +101,7 @@ void ML307_ReceiveData(uint8_t *pdata, uint16_t len)
 
     rx_buf[rx_idx] = '\0';
 
-    my_printf("[4G RX][%d]: \r\n%s\r\n", rx_idx, (char *)rx_buf);
+    my_printf("[4G RX][%d bytes]\r\n", rx_idx);
 }
 
 // ==================== 初始化 ====================
@@ -304,6 +307,7 @@ bool ML307_MQTT_Disconnect(uint8_t id)
     return false;
 }
 
+
 /**
  * @brief MQTT连接
  * @note 必须：先等 OK，再等 +MQTTURC: "conn",0,0
@@ -356,7 +360,7 @@ bool ML307_MQTT_Sub(uint8_t id, const char *topic, uint8_t qos)
 
     snprintf(cmd, sizeof(cmd), "AT+MQTTSUB=%d,\"%s\",%d\r\n", id, topic, qos);
 
-//    my_printf(">>>>>temp:cmd is\t%s\r\n len is %d.\r\n", (uint8_t *)cmd, strlen(cmd));
+    my_printf("[4G TX]:cmd is\t%s\r\n len is %d.\r\n", (uint8_t *)cmd, strlen(cmd));
     dma_uart0_tx((uint8_t *)cmd, strlen(cmd));
 
     // 1) 先等 OK
@@ -392,7 +396,7 @@ bool ML307_MQTT_Pub(uint8_t id, const char *topic, const uint8_t *payload,
              "AT+MQTTPUB=%d,\"%s\",%d,%d,0,0,\"%.*s\"\r\n",
              id, topic, qos, retain, len, (const char *)payload);
 
-//    my_printf(">>>>>temp:cmd is\t%s\r\n len is %d.\r\n", (uint8_t *)cmd, strlen(cmd));
+    my_printf("[4G TX]:cmd is\t%s\r\n len is %d.\r\n", (uint8_t *)cmd, strlen(cmd));
     dma_uart0_tx((uint8_t *)cmd, strlen(cmd));
 
     // 1) 先等 OK
@@ -436,164 +440,140 @@ bool ML307_MQTT_GetState(uint8_t id)
 }
 
 // ==================== URC处理 ====================
-// ==================== URC处理 ====================
 void ML307_Task(void)
 {
     if (rx_idx == 0)
         return;
 
-    // 注意：不要直接让 urc 指向 rx_buf 开头
-    // 必须先定位到真正的 MQTT publish URC 起始位置
+    /* 只处理 MQTT publish URC */
     char *urc = strstr((char *)rx_buf, "+MQTTURC: \"publish\"");
-
     if (urc)
     {
-        net4g_last_rx_time = sys.time.run_timer;
+        int connect_id = 0;
+        int qos = 0;
+        int topic_len = 0;
+        int payload_len = 0;
+        int payload_total_len = 0;
 
-        my_printf("[ML307_Task] >>> MQTT PUBLISH URC detected!\r\n");
-        my_printf("[RAW BUF] %s\r\n", (char *)rx_buf);   // 整个缓冲区
-        my_printf("[RAW URC] %s\r\n", urc);              // 从 publish 开始
+        char *p = urc;
+        char *topic_start;
+        char *topic_end;
+        uint8_t *payload = NULL;
 
         char topic[128] = {0};
-        const uint8_t *payload = NULL;
-        uint16_t payload_len = 0;
-        int connect_id = 0;
-        int mid = 0;
-        int total_len = 0;
-        int body_len = 0;
 
-        // ML307格式：
-        // +MQTTURC: "publish",<connect_id>,<mid>,"<topic>",<total_len>,<payload_len>,<payload>
-        //
-        // 先用 sscanf 解析前半部分（到 payload 前）
-        // 注意：这里必须从 urc 开始，而不是 rx_buf 开始
-        if (sscanf(urc,
-                   "+MQTTURC: \"publish\",%d,%d,\"%127[^\"]\",%d,%d,",
-                   &connect_id, &mid, topic, &total_len, &body_len) == 5)
+        net4g_last_rx_time = sys.time.run_timer;
+
+        my_printf("[ML307_Task] >>> MQTT PUBLISH URC detected\r\n");
+
+        /*
+         * URC格式（你实测）：
+         * +MQTTURC: "publish",0,0,"/topic/xxx",353,353,<payload...>
+         *
+         * 解析思路：
+         * 1) 找到 topic 起始双引号
+         * 2) 找到 topic 结束双引号
+         * 3) 解析 topic 后面的 ,payload_len,payload_total_len,
+         * 4) 后面的原始字节就是 payload（可能包含0x00）
+         */
+
+        /* 1) 找第1个逗号后：connect_id */
+        p = strchr(p, ',');
+        if (p == NULL) goto parse_fail;
+        p++;
+        connect_id = atoi(p);
+
+        /* 2) 找第2个逗号后：qos */
+        p = strchr(p, ',');
+        if (p == NULL) goto parse_fail;
+        p++;
+        qos = atoi(p);
+
+        /* 3) 找 topic 起始双引号 */
+        topic_start = strchr(p, '\"');
+        if (topic_start == NULL) goto parse_fail;
+        topic_start++;
+
+        /* 4) 找 topic 结束双引号 */
+        topic_end = strchr(topic_start, '\"');
+        if (topic_end == NULL) goto parse_fail;
+
+        topic_len = (int)(topic_end - topic_start);
+        if (topic_len <= 0 || topic_len >= (int)sizeof(topic))
         {
-            my_printf("[ML307_Task] sscanf success\r\n");
-            my_printf("[ML307_Task] connect_id = %d, mid = %d\r\n", connect_id, mid);
-            my_printf("[ML307_Task] topic = %s\r\n", topic);
-            my_printf("[ML307_Task] total_len = %d, payload_len = %d\r\n", total_len, body_len);
+            my_printf("[ML307_Task] topic len invalid: %d\r\n", topic_len);
+            goto parse_fail;
+        }
 
-            // ==================== 定位 payload 起始位置 ====================
-            // 找到 topic 在 URC 中的位置
-            char *p = strstr(urc, topic);
-            if (p)
+        memcpy(topic, topic_start, topic_len);
+        topic[topic_len] = '\0';
+
+        /* 5) 解析 topic 后面的 ,payload_len,payload_total_len, */
+        p = topic_end + 1;   /* 此时应指向 ',' */
+
+        if (*p != ',') goto parse_fail;
+        p++;
+        payload_len = atoi(p);
+
+        /* 找到 payload_len 后面的逗号 */
+        p = strchr(p, ',');
+        if (p == NULL) goto parse_fail;
+        p++;
+        payload_total_len = atoi(p);
+
+        /* 找到 payload_total_len 后面的逗号 */
+        p = strchr(p, ',');
+        if (p == NULL) goto parse_fail;
+        p++;   /* 理论上 p 现在就是 payload 起始地址 */
+
+        payload = (uint8_t *)p;
+
+        /*
+         * 关键修复：
+         * ML307 的 publish URC 在某些场景下，payload 前可能会带 0x00 / \r / \n / 空格
+         * 这里在协议层统一剥离，业务层永远收到干净payload
+         */
+        while (payload_len > 0)
+        {
+            if (*payload == 0x00 || *payload == '\r' || *payload == '\n' || *payload == ' ')
             {
-                // p 当前指向 topic 内容起始
-                p += strlen(topic);   // 指向 topic 内容末尾后
-
-                // 此时理论上 p 指向 topic 后面的双引号 "
-                // 例如：topic"... 这里的下一个字符应为 "
-                if (*p == '\"')
-                {
-                    p++; // 跳过 topic 结束双引号
-                }
-                else
-                {
-                    // 容错：有些情况下 strstr 命中的 topic 若在 payload 中也出现，可能会出错
-                    // 这里改用从 topic 起始往后找最近的双引号
-                    char *quote_end = strchr(p, '\"');
-                    if (quote_end == NULL)
-                    {
-                        my_printf("[ML307_Task] ERROR: topic end quote not found\r\n");
-                        clear_rx_buf();
-                        return;
-                    }
-                    p = quote_end + 1;
-                }
-
-                // 现在应当是：,<total_len>,<payload_len>,<payload>
-                // 跳过 3 个逗号，定位到 payload 起始
-                int comma_cnt = 0;
-                while (*p)
-                {
-                    if (*p == ',')
-                    {
-                        comma_cnt++;
-                        if (comma_cnt == 3)
-                        {
-                            p++;   // 指向 payload 起始
-                            break;
-                        }
-                    }
-                    p++;
-                }
-
-                if (*p != '\0')
-                {
-                    payload = (const uint8_t *)p;
-
-                    // 规范做法：使用 URC 中给出的 payload_len
-                    if (body_len > 0)
-                    {
-                        payload_len = (uint16_t)body_len;
-                    }
-                    else
-                    {
-                        payload_len = 0;
-                    }
-
-                    // ========== 安全保护 ==========
-                    // 由于 rx_buf 是字符串缓存，通常后面会有 \r\n
-                    // 这里检查剩余可见长度，避免越界
-                    {
-                        uint16_t remain = (uint16_t)strlen((char *)p);
-                        if (payload_len > remain)
-                        {
-                            my_printf("[ML307_Task] WARN: payload_len(%d) > remain(%d), truncate\r\n",
-                                      payload_len, remain);
-                            payload_len = remain;
-                        }
-                    }
-
-                    // 去掉末尾 CR/LF（如果模块把 \r\n 也混在可见范围内）
-                    while (payload_len > 0 &&
-                           (payload[payload_len - 1] == '\r' ||
-                            payload[payload_len - 1] == '\n'))
-                    {
-                        payload_len--;
-                    }
-
-                    my_printf("[ML307_Task] payload extracted, len = %d\r\n", payload_len);
-                }
-                else
-                {
-                    my_printf("[ML307_Task] ERROR: payload pointer invalid\r\n");
-                }
+                payload++;
+                payload_len--;
             }
             else
             {
-                my_printf("[ML307_Task] ERROR: topic position not found in URC\r\n");
+                break;
             }
         }
-        else
+
+        if (payload_len <= 0)
         {
-            my_printf("[ML307_Task] sscanf FAILED to parse publish URC!\r\n");
-            my_printf("[ML307_Task] Check actual URC format carefully.\r\n");
+            my_printf("[ML307_Task] payload empty after trim\r\n");
+            clear_rx_buf();
+            return;
         }
 
-        // ====================== 关键判断 ======================
-        if (mqtt_pub_cb == NULL)
+        my_printf("[ML307_Task] connect_id=%d, qos=%d\r\n", connect_id, qos);
+        my_printf("[ML307_Task] topic=%s\r\n", topic);
+        my_printf("[ML307_Task] payload_len=%d, payload_total_len=%d\r\n",
+                  payload_len, payload_total_len);
+        my_printf("[ML307_Task] payload first byte = 0x%02X\r\n", payload[0]);
+
+        /*
+         * 重要：
+         * rx_buf 里可能是二进制，不能打印成字符串
+         * 这里直接按 payload_len 交给业务层
+         */
+        if (mqtt_pub_cb)
         {
-            my_printf("[ML307_Task] ERROR: mqtt_pub_cb is NULL! Callback not registered!\r\n");
-        }
-        else if (payload_len == 0)
-        {
-            my_printf("[ML307_Task] ERROR: payload_len == 0\r\n");
-        }
-        else if (topic[0] == '\0')
-        {
-            my_printf("[ML307_Task] ERROR: topic is empty\r\n");
-        }
-        else
-        {
-            my_printf("[ML307_Task] >>> Calling mqtt_pub_cb ...\r\n");
-            mqtt_pub_cb((uint8_t)connect_id, topic, payload, payload_len);
-            my_printf("[ML307_Task] Callback returned\r\n");
+            mqtt_pub_cb((uint8_t)connect_id, topic, payload, (uint16_t)payload_len);
         }
 
+        clear_rx_buf();
+        return;
+
+parse_fail:
+        my_printf("[ML307_Task] MQTT publish parse failed\r\n");
         clear_rx_buf();
         return;
     }
@@ -619,8 +599,6 @@ void ML307_Task(void)
         return;
     }
 }
-
-
 
 void ML307_SetRecvCallback(ML307_RecvCb cb)
 {

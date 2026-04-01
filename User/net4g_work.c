@@ -315,6 +315,14 @@ static uint8_t Net4G_MQTT_SubscribeAll(void)
 
     FL_DelayMs(300);
 
+    if (!ML307_MQTT_Sub(0, g_mqtt_cfg.topic_ota_upgrade, 1))
+    {
+        my_printf("[MQTT] sub ota upgrade fail\r\n");
+        return 0;
+    }
+
+    FL_DelayMs(300);
+
     if (!ML307_MQTT_Sub(0, g_mqtt_cfg.topic_ota_download_reply, 1))
     {
         my_printf("[MQTT] sub ota download_reply fail\r\n");
@@ -526,6 +534,9 @@ uint8_t EstablishNetConnection(void)
     /* 4. 初始化MQTT配置 */
     Net4G_Init_MQTT_Config();
 
+		/* MQTTCFG 参数 */
+		ML307_MQTT_SetPingReq( 0, sys.time.heartbeatInterval );
+
     /* 5. 连接MQTT */
     if (!ML307_MQTT_Conn(0,
                          g_mqtt_cfg.server_addr,
@@ -652,6 +663,11 @@ void Net4G_Task(void)
 
         case NET4G_STATE_MQTT_CONNECTED:
         {
+            if (sys.flag.ota_status == OTA_STATUS_DOWNLOADING)
+            {
+                return;
+            }
+
             /* 1. 定时查询MQTT状态（30秒） */
             if (now - s_mqtt_state_tick >= 3000)   // 3000 * 10ms = 30s
             {
@@ -694,11 +710,11 @@ void Net4G_Task(void)
             }
 
             /* 4. 掉线检测：3分钟无接收 */
-            if (now - net4g_last_rx_time > 18000)  // 180s = 18000 tick
-            {
-                my_printf("[NET4G] no rx for 3min, resetting...\r\n");
-                net4g_state = NET4G_STATE_RESETTING;
-            }
+//            if (now - net4g_last_rx_time > 18000)  // 180s = 18000 tick
+//            {
+//                my_printf("[NET4G] no rx for 3min, resetting...\r\n");
+//                net4g_state = NET4G_STATE_RESETTING;
+//            }
 
             break;
         }
@@ -730,202 +746,390 @@ void SwitchSta_Post(char num, char sta)
 }
 
 /**
- * @brief MQTT消息回调（如 ml307.c 有解析到 topic/payload，可转发到这里）
+ * @brief MQTT下行消息回调（业务层）
+ * @note ML307_Task() 只做协议拆包，这里只做业务处理
  */
 void Net4G_MQTT_PublishCallback(uint8_t id, const char *topic,
                                 const uint8_t *payload, uint16_t len)
 {
-		(void)id;
+    (void)id;
 
-		net4g_last_rx_time = sys.time.run_timer;
+    net4g_last_rx_time = sys.time.run_timer;
 
-		if (topic == NULL || payload == NULL || len == 0) {
-			my_printf("[MQTT] callback received empty data\r\n");
-			return;
-		}
+    if (topic == NULL || payload == NULL || len == 0)
+    {
+        my_printf("[MQTT] callback received empty data\r\n");
+        return;
+    }
 
-		my_printf("[MQTT] topic : %s\r\n", topic);
-		my_printf("[MQTT] payload[%d]: %.*s\r\n\r\n", len, len, (const char*)payload);
+    my_printf("[MQTT] topic : %s\r\n", topic);
+    my_printf("[MQTT] payload len = %d\r\n", len);
 
-
-    /* 1) 属性上报回复：网络测试成功判定 */
+    /* =========================================================
+     * 1) 属性上报回复：网络测试成功判定
+     * ========================================================= */
     if (strcmp(topic, g_mqtt_cfg.topic_prop_post_reply) == 0)
     {
-        /* 你的串口助手实测回复里包含 "code":200 */
+        /* 注意：这里 payload 是纯JSON字符串，可直接做字符串搜索 */
         if (strstr((const char *)payload, "\"code\":200") != NULL)
         {
-            if (s_net_test_wait_reply)
-            {
-                s_net_test_wait_reply = 0;
-                s_net_test_succ = 1;
-                my_printf("[NETTEST] reply success\r\n");
-            }
+            my_printf("[NETTEST] property post reply success\r\n");
         }
         return;
     }
 
-    /* 2) 属性设置下发 */
+    /* =========================================================
+     * 2) 属性设置下发
+     * ========================================================= */
     if (strcmp(topic, g_mqtt_cfg.topic_prop_set) == 0)
     {
         my_printf("[MQTT] property/set received\r\n");
         return;
     }
 
-    /* 3) OTA下载回复 */
-    if(strcmp(topic, g_mqtt_cfg.topic_ota_upgrade) == 0)
+    /* =========================================================
+     * 3) OTA升级通知
+     * Topic: /ota/device/upgrade/{pk}/{dn}
+     *
+     * payload 示例：
+     * {"code":"1000","data":{"size":32916,"streamId":27212,"sign":"...","dProtocol":"mqtt",
+     * "version":"VER_1.0.1","signMethod":"Md5","streamFileId":1,"md5":"..."},"id":...,"message":"success"}
+     * ========================================================= */
+    if (strcmp(topic, g_mqtt_cfg.topic_ota_upgrade) == 0)
     {
+        char json_buf[512] = {0};
+
+        sys.flag.ota_status = OTA_STATUS_DOWNLOADING ; //更新：OTA升级状态 正在下载
+
         my_printf("[MQTT] ota upgrade received\r\n");
-        if(sscanf((char *)payload ,"{\"code\":\"1000\",\"data\":{\"size\":%d,\"streamId\":%d,\"sign\":\"%*32s\",\"dProtocol\":\"mqtt\",\"version\":\"%9s\",\"signMethod\":\"Md5\",\"streamFileId\":1,\"md5\":\"%*32s\"},\"id\":%*d,\"message\":\"success\"}",
-					&dev.ota.streamSize, &dev.ota.streamId, dev.ota.NewVer ) == 3 )
+
+        /* 这里是纯JSON，先拷贝成可打印字符串 */
         {
-            my_printf("[OTA] OTA firmware size:%d\r\n",dev.ota.streamSize);
-            my_printf("[OTA] OTA firmware ID:%d\r\n",dev.ota.streamId);
-            my_printf("[OTA] OTA firmware ver num:%s\r\n",dev.ota.NewVer);
-            dev.status.comm_status |= OTA_UPGRADEING;   //OTA升级中
-            W25Qxx_BlockErase_Multiple_64K(ADDR_OTA,SIZE_OTA);//擦除OTA区域
-            if( dev.ota.streamSize%256 == 0 )
+            uint16_t copy_len = len;
+            if (copy_len >= sizeof(json_buf))
+                copy_len = sizeof(json_buf) - 1;
+
+            memcpy(json_buf, payload, copy_len);
+            json_buf[copy_len] = '\0';
+        }
+
+        my_printf("[OTA] upgrade json:\r\n%s\r\n", json_buf);
+
+        /*
+         * 注意：
+         * 你的旧 sscanf 太“死板”，字段顺序一变就失败。
+         * 这里改成“关键字段分别查找”的方式，更稳。
+         */
+
+        {
+            char *p;
+            int size = 0;
+            int streamId = 0;
+            int streamFileId = 0;
+
+            /* 解析 size */
+            p = strstr(json_buf, "\"size\":");
+            if (p)
             {
-                dev.ota.streamCounter = dev.ota.streamSize/256;
+                sscanf(p, "\"size\":%d", &size);
+                dev.ota.streamSize = size;
+            }
+
+            /* 解析 streamId */
+            p = strstr(json_buf, "\"streamId\":");
+            if (p)
+            {
+                sscanf(p, "\"streamId\":%d", &streamId);
+                dev.ota.streamId = streamId;
+            }
+
+            /* 解析 streamFileId（建议保存） */
+            p = strstr(json_buf, "\"streamFileId\":");
+            if (p)
+            {
+                sscanf(p, "\"streamFileId\":%d", &streamFileId);
+                /* 如果你结构体里有这个字段就保存，没有就忽略 */
+                /* dev.ota.streamFileId = streamFileId; */
+            }
+
+            /* 解析 version */
+            p = strstr(json_buf, "\"version\":\"");
+            if (p)
+            {
+                p += strlen("\"version\":\"");
+                memset(dev.ota.NewVer, 0, sizeof(dev.ota.NewVer));
+
+                {
+                    uint16_t i = 0;
+                    while (*p && *p != '\"' && i < (sizeof(dev.ota.NewVer) - 1))
+                    {
+                        dev.ota.NewVer[i++] = *p++;
+                    }
+                    dev.ota.NewVer[i] = '\0';
+                }
+            }
+
+            if (dev.ota.streamSize <= 0 || dev.ota.streamId <= 0)
+            {
+                my_printf("[OTA] parse upgrade info failed\r\n");
+                return;
+            }
+
+            my_printf("[OTA] OTA firmware size : %d\r\n", dev.ota.streamSize);
+            my_printf("[OTA] OTA streamId      : %d\r\n", dev.ota.streamId);
+            my_printf("[OTA] OTA streamFileId  : %d\r\n", streamFileId);
+            my_printf("[OTA] OTA version       : %s\r\n", dev.ota.NewVer);
+
+            /* 设置OTA状态 */
+            dev.status.comm_status |= OTA_UPGRADEING;
+
+            /* 擦除OTA区 */
+            W25Qxx_BlockErase_Multiple_64K(ADDR_OTA, SIZE_OTA);
+
+            /* 计算总包数 */
+            if (dev.ota.streamSize % 256 == 0)
+            {
+                dev.ota.streamCounter = dev.ota.streamSize / 256;
             }
             else
             {
-                dev.ota.streamCounter = (dev.ota.streamSize/256) + 1;
+                dev.ota.streamCounter = (dev.ota.streamSize / 256) + 1;
             }
-            dev.ota.down_num = 1;	// 标记当前下载的是第几次数据了
-            dev.ota.cur_downlen = 256;// 每次下载的字节数
-            Net4G_OTA_UpgradeFile(dev.ota.cur_downlen , (dev.ota.down_num -1)*256 );//要下载的数据和大小
+
+            dev.ota.down_num = 1;       /* 当前下载第1包 */
+            dev.ota.cur_downlen = 256;  /* 默认先请求256字节 */
+
+            my_printf("[OTA] total blocks = %d\r\n", dev.ota.streamCounter);
+            my_printf("[OTA] request block #%d, len=%d, offset=%d\r\n",
+                      dev.ota.down_num,
+                      dev.ota.cur_downlen,
+                      (dev.ota.down_num - 1) * 256);
+
+            /* 请求第一包 */
+            Net4G_OTA_UpgradeFile(dev.ota.cur_downlen, (dev.ota.down_num - 1) * 256);
+        }
+
+        return;
+    }
+
+    /* =========================================================
+     * 4) OTA下载回复
+     * Topic: /sys/{pk}/{dn}/thing/file/download_reply
+     *
+     * payload格式：
+     *   JSON头 + 二进制分片
+     *   {"code":200,"data":{"bOffset":0,"fileLength":32916,"bSize":256},"id":"1","message":"success"} + 256字节bin
+     * ========================================================= */
+    if (strcmp(topic, g_mqtt_cfg.topic_ota_download_reply) == 0)
+    {
+        uint16_t json_len = 0;
+        int bOffset = 0;
+        int fileLength = 0;
+        int bSize = 0;
+
+        const uint8_t *ota_bin = NULL;
+        uint16_t ota_bin_len = 0;
+
+        my_printf("[OTA] >>> receive OTA download reply\r\n");
+
+        /* 4.1 找 JSON 结束位置（外层JSON完整闭合） */
+        {
+            int brace = 0;
+            uint16_t i;
+
+            for (i = 0; i < len; i++)
+            {
+                if (payload[i] == '{')
+                {
+                    brace++;
+                }
+                else if (payload[i] == '}')
+                {
+                    brace--;
+                    if (brace == 0)
+                    {
+                        json_len = i + 1; /* 包含最后一个 '}' */
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (json_len == 0)
+        {
+            my_printf("[OTA] ERROR: JSON header not found\r\n");
+            sys.flag.ota_status = OTA_STATUS_IDLE; //更新：OTA升级状态 空闲
+            dev.status.comm_status &= ~OTA_UPGRADEING; // 清除升级中标志
+
+            return;
+        }
+
+        /* 4.2 解析 JSON 头 */
+        {
+            char json_buf[256] = {0};
+            uint16_t copy_len = json_len;
+
+            if (copy_len >= sizeof(json_buf))
+                copy_len = sizeof(json_buf) - 1;
+
+            memcpy(json_buf, payload, copy_len);
+            json_buf[copy_len] = '\0';//最后一个字符为0
+
+            my_printf("[OTA] JSON Header:\r\n%s\r\n", json_buf);
+
+            /* 推荐用关键字段搜索，避免字段顺序变化导致失败 */
+            {
+                char *p;
+
+                p = strstr(json_buf, "\"bOffset\":");
+                if (p) sscanf(p, "\"bOffset\":%d", &bOffset);
+
+                p = strstr(json_buf, "\"fileLength\":");
+                if (p) sscanf(p, "\"fileLength\":%d", &fileLength);
+
+                p = strstr(json_buf, "\"bSize\":");
+                if (p) sscanf(p, "\"bSize\":%d", &bSize);
+            }
+
+            my_printf("[OTA] bOffset=%d, fileLength=%d, bSize=%d\r\n",
+                      bOffset, fileLength, bSize);
+        }
+
+        /* 4.3 JSON后面就是二进制
+        * 注意：
+        * ML307串口URC末尾可能带 \r\n (0D 0A)，不能直接用 (len - json_len) 作为最终写入长度
+        * OTA固件真实长度必须优先以云端返回的 bSize 为准
+        */
+        ota_bin = payload + json_len;
+
+        /* 先算“原始剩余长度”——仅用于调试 */
+        ota_bin_len = len - json_len;
+
+        my_printf("[OTA] raw ota_bin_len = %d\r\n", ota_bin_len);
+
+        /* 优先使用 bSize 作为真正固件长度 */
+        if (bSize > 0)
+        {
+            if (ota_bin_len < (uint16_t)bSize)
+            {
+                my_printf("[OTA] ERROR: raw ota_bin_len(%d) < bSize(%d)\r\n",
+                        ota_bin_len, bSize);
+                return;
+            }
+
+            /* 真正用于写Flash的长度，必须等于 bSize */
+            ota_bin_len = (uint16_t)bSize;
         }
         else
         {
-            my_printf("[OTA] OTA cmd failed\r\n");
+            /* 理论上不应进入，保险处理 */
+            my_printf("[OTA] WARN: bSize invalid, fallback use raw len\r\n");
+
+            /* 如果末尾是 \r\n，则去掉 */
+            if (ota_bin_len >= 2 &&
+                ota_bin[ota_bin_len - 2] == 0x0D &&
+                ota_bin[ota_bin_len - 1] == 0x0A)
+            {
+                ota_bin_len -= 2;
+                my_printf("[OTA] trim tail CRLF, final ota_bin_len = %d\r\n", ota_bin_len);
+            }
         }
+
+        my_printf("[OTA] final ota_bin_len = %d\r\n", ota_bin_len);
+
+        /* 4.4 打印前64字节调试 */
+        {
+            uint16_t i;
+            uint16_t print_len = ota_bin_len ;//(ota_bin_len > 64) ? 64 : ota_bin_len;
+
+            my_printf("[OTA] BIN HEX first %d bytes:\r\n", print_len);
+
+            for (i = 0; i < print_len; i++)
+            {
+                my_printf("%02X ", ota_bin[i]);
+                if ((i + 1) % 16 == 0 || i == print_len - 1)
+                {
+                    my_printf("\r\n");
+                }
+            }
+        }
+        sys.flag.ota_status = OTA_STATUS_DOWNLOADING ; //更新：OTA升级状态 正在下载
+        /* 4.5 写入外部Flash（按偏移写，最规范） */
+        if (ota_bin_len > 0)
+        {
+            W25Qxx_Write( ADDR_OTA + W25QXX_PAGE_SIZE * (dev.ota.down_num - 1) ,  (uint8_t *)ota_bin , ota_bin_len);//写入数据长度错误
+            my_printf("[OTA] flash write ok, addr=0x%08X, len=%d\r\n",
+                      (unsigned int)(ADDR_OTA + bOffset), ota_bin_len);
+        }
+        else
+        {
+            my_printf("[OTA] ERROR: ota_bin_len = 0\r\n");
+            return;
+        }
+
+        /* 4.6 继续请求下一包 / 或完成 */
+        dev.ota.down_num++;
+
+        if (dev.ota.down_num < dev.ota.streamCounter)
+        {
+            /* 中间包：固定256字节 */
+            dev.ota.cur_downlen = 256;
+
+            my_printf("[OTA] request next block #%d, len=%d, offset=%d\r\n",
+                      dev.ota.down_num,
+                      dev.ota.cur_downlen,
+                      (dev.ota.down_num - 1) * 256);
+
+            Net4G_OTA_UpgradeFile(dev.ota.cur_downlen, (dev.ota.down_num - 1) * 256);
+        }
+        else if (dev.ota.down_num == dev.ota.streamCounter)
+        {
+            /* 最后一包 */
+            if (dev.ota.streamSize % 256 == 0)
+            {
+                dev.ota.cur_downlen = 256;
+            }
+            else
+            {
+                dev.ota.cur_downlen = dev.ota.streamSize % 256;
+            }
+
+            my_printf("[OTA] request last block #%d, len=%d, offset=%d\r\n",
+                      dev.ota.down_num,
+                      dev.ota.cur_downlen,
+                      (dev.ota.down_num - 1) * 256);
+
+            Net4G_OTA_UpgradeFile(dev.ota.cur_downlen, (dev.ota.down_num - 1) * 256);
+        }
+        else
+        {
+            /* 全部下载完成 */
+            my_printf("[OTA] download finished\r\n");
+            sys.flag.ota_status = OTA_STATUS_IDLE ; //更新：OTA升级状态 空闲
+            memset(flash_factory_info.ota_info.version , 0 , sizeof( flash_factory_info.ota_info.version ));//清空FLASH存储的版本号
+            memcpy(flash_factory_info.ota_info.version, dev.ota.NewVer , strlen(dev.ota.NewVer));//存储新版本号
+            flash_factory_info.ota_info.ota_magic = OTA_SET_MAGIC;      //设置OTA升级设置魔数
+            flash_factory_info.ota_info.data_len = dev.ota.streamSize;  //数据长度
+
+            // 使用 Update 函数写入（安全原地更新）
+            W25Qxx_Update(
+                ADDR_FACTORY_INFO,
+                (const uint8_t *)&flash_factory_info,
+                sizeof(FlashFactoryInfoStruct)
+            );
+
+            FL_DelayMs(500);
+            NVIC_SystemReset();
+        }
+
         return;
     }
-    // 4) OTA下载
-    if(strcmp(topic, g_mqtt_cfg.topic_ota_download_reply) == 0)
-    {
-        //将下载的数据写入到外部FLASH
-       // W25Qxx_Write(ADDR_OTA + W25QXX_PAGE_SIZE * (dev.ota.down_num - 1), payload, W25QXX_PAGE_SIZE );
-       // BSP_FM25Q64_FlashWrite((SPI_FLASH_64KB_NUM10 * SPI_FLASH_BLOCKSIZE + SPI_FLASH_PAGESIZE*(AliyunMQTT.OTA_num-1)) , &data[datalen-AliyunMQTT.downlen-2], SPI_FLASH_PAGESIZE );    //保存本次下载的256字节到NORFLASH
-			uint16_t payload_len = len;   // 本次收到的 payload 长度（即当前分片大小）
 
-			my_printf("[OTA Download] payload_len = %d\r\n", payload_len);
-
-			if (payload == NULL || payload_len == 0) {
-					my_printf("[OTA] payload empty!\r\n");
-					return;
-			}
-
-			my_printf("[OTA] Full payload HEX (%d bytes):\r\n", payload_len);
-
-			for (uint16_t i = 0; i < payload_len; i++) 
-			{
-					my_printf("%02X ", payload[i]);
-
-					if ((i + 1) % 16 == 0 || i == payload_len - 1) {   // 最后一行也换行
-							my_printf("\r\n");
-					}
-			}
-    }
+    /* =========================================================
+     * 5) 其他topic
+     * ========================================================= */
+    my_printf("[MQTT] unhandled topic\r\n");
 }
-
-//void Net4G_MQTT_PublishCallback(uint8_t id, const char *topic,
-//                                const uint8_t *payload, uint16_t len)
-//{
-//    (void)id;
-
-//    net4g_last_rx_time = sys.time.run_timer;
-
-//    my_printf("[MQTT] topic: %s\r\n", topic ? topic : "NULL");
-//    my_printf("[MQTT] payload[%d]: %.*s\r\n", len, len, payload ? (const char *)payload : "");
-
-//    if (topic == NULL || payload == NULL)
-//    {
-//        return;
-//    }
-
-//    /* 1) 属性上报回复：网络测试成功判定 */
-//    if (strcmp(topic, g_mqtt_cfg.topic_prop_post_reply) == 0)
-//    {
-//        /* 你的串口助手实测回复里包含 "code":200 */
-//        if (strstr((const char *)payload, "\"code\":200") != NULL)
-//        {
-//            if (s_net_test_wait_reply)
-//            {
-//                s_net_test_wait_reply = 0;
-//                s_net_test_succ = 1;
-//                my_printf("[NETTEST] reply success\r\n");
-//            }
-//        }
-//        return;
-//    }
-
-//    /* 2) 属性设置下发 */
-//    if (strcmp(topic, g_mqtt_cfg.topic_prop_set) == 0)
-//    {
-//        my_printf("[MQTT] property/set received\r\n");
-//        return;
-//    }
-
-//    /* 3) OTA下载回复 */
-//    if(strcmp(topic, g_mqtt_cfg.topic_ota_upgrade) == 0)
-//    {
-//        my_printf("[MQTT] ota upgrade received\r\n");
-//        if(sscanf((char *)payload ,"{\"code\":\"1000\",\"data\":{\"size\":%d,\"streamId\":%d,\"sign\":\"%*32s\",\"dProtocol\":\"mqtt\",\"version\":\"%26s\",\"signMethod\":\"Md5\",\"streamFileId\":1,\"md5\":\"%*32s\"},\"id\":%*d,\"message\":\"success\"}",
-//					&dev.ota.streamSize, &dev.ota.streamId, dev.ota.NewVer ) == 3 )
-//        {
-//            my_printf("[OTA] OTA firmware size:%d\r\n",dev.ota.streamSize);
-//            my_printf("[OTA] OTA firmware ID:%d\r\n",dev.ota.streamId);
-//            my_printf("[OTA] OTA firmware ver num:%s\r\n",dev.ota.NewVer);
-//            dev.status.comm_status |= OTA_UPGRADEING;   //OTA升级中
-//            W25Qxx_BlockErase_Multiple_64K(ADDR_OTA,SIZE_OTA);//擦除OTA区域
-//            if( dev.ota.streamSize%256 == 0 )
-//            {
-//                dev.ota.streamCounter = dev.ota.streamSize/256;
-//            }
-//            else
-//            {
-//                dev.ota.streamCounter = (dev.ota.streamSize/256) + 1;
-//            }
-//            dev.ota.down_num = 1;	// 标记当前下载的是第几次数据了
-//            dev.ota.cur_downlen = 256;// 每次下载的字节数
-//            Net4G_OTA_UpgradeFile(dev.ota.cur_downlen , (dev.ota.down_num -1)*256 );//要下载的数据和大小
-//        }
-//        else
-//        {
-//            my_printf("[OTA] OTA cmd failed\r\n");
-//        }
-//        return;
-//    }
-//    // 4) OTA下载
-//    if(strcmp(topic, g_mqtt_cfg.topic_ota_download_reply) == 0)
-//    {
-//        //将下载的数据写入到外部FLASH
-//       // W25Qxx_Write(ADDR_OTA + W25QXX_PAGE_SIZE * (dev.ota.down_num - 1), payload, W25QXX_PAGE_SIZE );
-//       // BSP_FM25Q64_FlashWrite((SPI_FLASH_64KB_NUM10 * SPI_FLASH_BLOCKSIZE + SPI_FLASH_PAGESIZE*(AliyunMQTT.OTA_num-1)) , &data[datalen-AliyunMQTT.downlen-2], SPI_FLASH_PAGESIZE );    //保存本次下载的256字节到NORFLASH
-//    uint16_t payload_len = len;   // 本次收到的 payload 长度（即当前分片大小）
-
-//    my_printf("[OTA Download] payload_len = %d\r\n", payload_len);
-
-//    if (payload == NULL || payload_len == 0) {
-//        my_printf("[OTA] payload empty!\r\n");
-//        return;
-//    }
-
-//    my_printf("[OTA] Full payload HEX (%d bytes):\r\n", payload_len);
-
-//    for (uint16_t i = 0; i < payload_len; i++) 
-//		{
-//        my_printf("%02X ", payload[i]);
-
-//        if ((i + 1) % 16 == 0 || i == payload_len - 1) {   // 最后一行也换行
-//            my_printf("\r\n");
-//        }
-//    }
-//    }
-//}
-
-
 
 
 

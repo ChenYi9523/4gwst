@@ -34,7 +34,8 @@ uint8_t bt_tx_buff[BT_UART_TX_BUFF_SIZE];	// bt uart 发送缓存区
 pSE_Linked_Struct bt_rx = {0};
 pSE_Linked_Struct bt_tx = {0};
 
-
+//关键参数存储
+FlashFactoryInfoStruct flash_factory_info = {0};
 
 
 
@@ -98,6 +99,9 @@ void SysData_Init(void)
 {
     // 初始化压力值为 0.0MPa
     dev.data.pressure = 0.0f;
+
+    sys.flag.ota_status = OTA_STATUS_IDLE; //更新：OTA升级状态 下载完成
+		sys.time.heartbeatInterval = 60;
 
     sys.debug.sw = 1;   // 调试开关，0：关闭，1：开启
 

@@ -139,6 +139,7 @@ void Uart0DMA_TX_Config(uint8_t *buffer, uint32_t length)
 /* DMA串口发送：增加超时，避免永久卡死 */
 void dma_uart0_tx(uint8_t *buffer, uint32_t length)
 {
+	my_printf("\r\n>>>rxrxr<<<\r\n");
     FL_DMA_ConfigTypeDef DMA_ConfigStruct = {0};
     uint32_t timeout = 0;
 

@@ -95,6 +95,8 @@ uint8_t  W25Qxx_BlockErase_64K(uint32_t addr);
 uint8_t  W25Qxx_BlockErase_Multiple_64K(uint32_t addr, uint32_t size);
 uint8_t  W25Qxx_ChipErase(void);                       // 非常慢！慎用
 
+uint8_t W25Qxx_Update(uint32_t addr, const uint8_t *buf, uint32_t len);
+
 // 调试用
 void     W25Qxx_PrintChipInfo(void);
 

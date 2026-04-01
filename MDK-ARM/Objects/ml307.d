@@ -1,5 +1,5 @@
 .\objects\ml307.o: ..\Middleware\ml307.c
-.\objects\ml307.o: ..\BSP\bsp_net4g.h
+.\objects\ml307.o: ..\BSP\bsp_w25qxx.h
 .\objects\ml307.o: ..\BSP\bsp.h
 .\objects\ml307.o: ..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl.h
 .\objects\ml307.o: ..\Lib\FM33LG0xx_FL_Driver\Inc\fm33lg0xx_fl_conf.h
@@ -75,3 +75,4 @@
 .\objects\ml307.o: ..\BSP\bsp_bluetooth.h
 .\objects\ml307.o: ..\BSP\bsp_w25qxx.h
 .\objects\ml307.o: ..\Middleware\ml307.h
+.\objects\ml307.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h

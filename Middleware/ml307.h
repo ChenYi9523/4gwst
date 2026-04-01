@@ -5,7 +5,7 @@
 #include <stdbool.h>
 
 #define ML307_MAX_SOCKET    6
-#define ML307_RX_BUF_SIZE   2048
+#define ML307_RX_BUF_SIZE   512
 
 // ml307连接状态
 typedef enum {

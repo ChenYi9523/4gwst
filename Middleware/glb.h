@@ -139,6 +139,45 @@ extern uint32_t lcd_disp_buf[6];
 #define USER_NAME       "D001&k1y95eQaJBn"                                                                      // 用户名
 #define PASSWORD        "fad0a2eb970bdabe8fd636cca631a9b86fb5e738b937712665edfc0fc99398cb"                      // 密码
 
+
+
+
+#define FLASH_MAGIC 0x55AA55AA  //Flash魔数固定值
+/* OTA param  */
+#define OTA_OVER_MAGIC 0x0A0A00AA    //OTA 升级完成魔数
+#define OTA_SET_MAGIC 0xCBCBCBCB     //OTA 升级设置魔数
+
+
+//4KB
+typedef struct
+{
+    uint32_t ota_magic;       //OTA魔数
+    char version[32];         //版本号
+    uint16_t data_len;        //数据长度
+
+}OtaInfoStruct;
+//
+typedef struct
+{
+    uint32_t flash_magic;     //Flash魔数
+    uint32_t hardware_version; //硬件版本号
+    uint32_t software_version; //软件版本号
+
+}BoardInfoStruct;
+
+
+typedef struct
+{
+    OtaInfoStruct ota_info;   //OTA信息
+    BoardInfoStruct board_info; //板级信息
+
+}FlashFactoryInfoStruct;
+
+extern FlashFactoryInfoStruct flash_factory_info;
+
+
+
+
 /**
  * @brief 设备状态结构体
  *
@@ -324,7 +363,8 @@ typedef struct {
 extern DevStruct dev;
 
 
-
+#define OTA_STATUS_IDLE        0   // 空闲
+#define OTA_STATUS_DOWNLOADING 1   // 正在下载
 
 
 /* System Struct ***************************************/
@@ -348,17 +388,16 @@ typedef struct
     uint32_t exVoltageInterval; // 外部电压采集间隔（秒）
     uint32_t batVoltageInterval; // 电池电压采集间隔（秒
     uint32_t sensorInterval; // 传感器数据采集间隔（秒）
-    uint32_t heartbeatInterval; // 心跳包发送间隔（秒）
+    uint32_t heartbeatInterval; // 心跳包发送间隔（秒）范围60-65535
     uint32_t last_heartbeat; // 上次心跳时间（秒）
     uint32_t last_rx_data; // 上次接收数据时间（用于检测掉线）
-
-
 
 }SysTimeStruct;
 
 typedef struct
 {
 		uint8_t init_comple;
+        uint8_t ota_status; //OTA升级状态
 }FlagStruct;
 
 typedef struct
